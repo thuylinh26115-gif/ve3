@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VE3 Final Exam Prep — Bản Hợp Nhất 80/20 (ĐH Đà Lạt)</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (100% OFFLINE PURE CSS - ZERO CDN)
+       ===================================================================== */
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --navy: #1e3a5f;
+      --navy-dark: #152a45;
+      --navy-light: #2b5080;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: rgba(13, 148, 136, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.12);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.12);
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    html.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --navy: #1e3a5f;
+      --navy-dark: #0f172a;
+      --teal: #14b8a6;
+      --teal-dark: #0d9488;
+      --teal-soft: rgba(20, 184, 166, 0.18);
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --rose-soft: rgba(244, 63, 94, 0.18);
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --purple-soft: rgba(139, 92, 246, 0.2);
+      --sky-soft: rgba(56, 189, 248, 0.18);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      min-height: 40px;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 2px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .hidden { display: none !important; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+
+    /* =====================================================================
+       2. HEADER, READINESS STRIP & NAVIGATION
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+      padding: 10px 16px;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Readiness Strip */
+    .readiness-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 14px;
+    }
+    .readiness-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-size: 12px;
+    }
+    .kpi-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .kpi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .kpi-pill strong { color: var(--teal); }
+    .offline-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Desktop Top Tabs */
+    .top-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.35);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .top-tab-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      min-height: 36px;
+    }
+    .top-tab-btn:hover { background: rgba(255,255,255,0.1); }
+    .top-tab-btn.active { background: var(--teal); color: #fff; }
+
+    .dark-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .dark-btn:hover { background: rgba(255,255,255,0.22); }
+
+    /* Mobile Bottom Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: calc(62px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 4px env(safe-area-inset-bottom);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .bottom-tab-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 2px;
+    }
+    .bottom-tab-btn .icon { font-size: 18px; line-height: 1; }
+    .bottom-tab-btn.active { color: var(--teal); }
+
+    /* =====================================================================
+       3. LAYOUT & CARDS
+       ===================================================================== */
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 12px calc(84px + env(safe-area-inset-bottom));
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    html.dark .card-title { color: var(--teal); }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+    .btn-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(217,119,6,0.35); }
+    .btn-teal-soft { background: var(--teal-soft); color: var(--teal); border: 1px solid rgba(13,148,136,0.35); }
+    .btn-rose-soft { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(225,29,72,0.35); }
+    .btn-danger-confirm { background: var(--rose); color: #fff; }
+    .btn-ghost { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--teal); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .badge-navy { background: var(--navy); color: #fff; }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-sky { background: var(--sky-soft); color: var(--sky); }
+
+    /* Horizontal Scrollable Pill Strip */
+    .pill-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .pill {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      min-height: 36px;
+    }
+    .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    html.dark .pill.active { background: var(--teal); border-color: var(--teal); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .translate-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    /* Form Controls — 16px prevents iOS Safari auto-zoom */
+    .input-field, .textarea-field, .select-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input-field:focus, .textarea-field:focus, .select-field:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-soft);
+    }
+    .textarea-field {
+      min-height: 108px;
+      resize: vertical;
+      line-height: 1.55;
+      background: var(--surface);
+    }
+
+    /* Practice Specific */
+    .source-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+    .hint-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .model-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-soft);
+      border: 1px solid rgba(13, 148, 136, 0.35);
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .scan-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .scan-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .scan-box li { margin-bottom: 4px; }
+    .scan-ok { background: var(--emerald-soft); border: 1px solid rgba(5,150,105,0.35); color: var(--emerald); }
+    .scan-err { background: var(--rose-soft); border: 1px solid rgba(225,29,72,0.35); color: var(--rose); }
+    html.dark .scan-err { color: #fda4af; }
+    html.dark .scan-ok { color: #6ee7b7; }
+
+    /* Timer & Progress */
+    .timer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+    }
+    .timer-clock {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    html.dark .timer-clock { color: var(--teal); }
+    .timer-clock.urgent { color: var(--rose) !important; }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: var(--teal); transition: width 0.3s ease; }
+
+    .practice-progress {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+    }
+    .practice-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .scanner-caveat {
+      margin: 8px 0 0;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .score-goal-note {
+      padding: 10px 12px;
+      margin: 0 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-soft);
+      border: 1px solid rgba(13, 148, 136, 0.3);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .backup-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .backup-tools-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* 3D Flashcard */
+    .fc-scene { perspective: 1000px; cursor: pointer; margin: 14px 0; }
+    .fc-card {
+      position: relative;
+      width: 100%;
+      min-height: 245px;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .fc-front { background: var(--surface); border: 2px solid var(--border); }
+    .fc-back { background: var(--navy); color: #fff; transform: rotateY(180deg); }
+
+    /* Checklist Item */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+    .check-item.checked {
+      background: var(--teal-soft);
+      border-color: rgba(13, 148, 136, 0.4);
+    }
+    .check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-weight: 700; font-size: 12px; text-transform: uppercase; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 64px;
+      right: 14px;
+      z-index: 99;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      border: 1px solid var(--teal);
+      max-width: 320px;
+    }
+
+    /* =====================================================================
+       4. RESPONSIVE: TABLET/WIDE MOBILE (>= 640px) & DESKTOP (>= 900px)
+       ===================================================================== */
+    @media (min-width: 640px) {
+      .translate-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    }
+    @media screen and (min-width: 900px) {
+      .top-nav { display: flex; }
+      .bottom-nav { display: none; }
+      .main-wrap { padding: 20px 24px 40px; }
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .translate-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    }
+
+    /* =====================================================================
+       5. RESPONSIVE: MOBILE LANDSCAPE & NARROW PORTRAIT
+       ===================================================================== */
+    @media (max-height: 540px) and (orientation: landscape) {
+      .app-header { padding: 4px 12px; height: 42px; display: flex; align-items: center; }
+      .readiness-strip { display: none !important; }
+      .top-nav { display: none !important; }
+      .bottom-nav { display: flex !important; }
+      #controlCard .practice-progress, #controlCard .scanner-caveat, #controlCard .timer-label { display: none; }
+      #controlCard { padding: 6px 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+      #controlCard > .pill-strip { flex: 1 1 40%; min-width: 0; margin: 0 !important; padding: 0; }
+      #controlCard > .timer-row { flex: 1 1 100%; margin: 0; }
+      #controlCard .pill { min-height: 32px; padding: 4px 10px; }
+      #controlCard button.btn { min-height: 30px !important; padding-top: 3px !important; padding-bottom: 3px !important; }
+      .header-inner { width: 100%; }
+      .brand-logo { width: 28px; height: 28px; font-size: 11px; border-radius: 7px; }
+      .brand-title { font-size: 13px; }
+      .brand-sub { display: none; }
+      .dark-btn { padding: 4px 8px; min-height: 30px; font-size: 12px; }
+      .bottom-nav { height: calc(46px + env(safe-area-inset-bottom)); }
+      .bottom-tab-btn { flex-direction: row; gap: 4px; font-size: 11px; min-height: 36px; }
+      .bottom-tab-btn .icon { font-size: 14px; }
+      .main-wrap { padding: 8px 10px calc(56px + env(safe-area-inset-bottom)); }
+      .card { padding: 10px 12px; margin-bottom: 10px; }
+      .timer-row { padding: 6px 10px; margin-top: 6px; }
+      .timer-clock { font-size: 16px; }
+      .translate-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 10px !important;
+        align-items: start !important;
+      }
+      .source-box { font-size: 13px; padding: 9px 10px; max-height: 190px; overflow-y: auto; }
+      .textarea-field { min-height: 88px; font-size: 16px; padding: 8px 10px; }
+    }
+    @media (max-width: 380px) {
+      .app-header { padding-left: 10px; padding-right: 10px; }
+      .brand-title { font-size: 13.5px; }
+      .main-wrap { padding-left: 8px; padding-right: 8px; }
+      .card { padding: 13px; }
+      .bottom-tab-btn { font-size: 10px; }
+      .bottom-tab-btn .icon { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    /* ===== v3: today bar, self-grade, error log, print ===== */
+    .readiness-inner { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+    .readiness-inner::-webkit-scrollbar { display: none; }
+    .readiness-inner > * , .kpi-group { flex-shrink: 0; flex-wrap: nowrap; }
+    #todayBtn { min-height: 34px; padding: 5px 12px; font-size: 12px; white-space: nowrap; }
+    .grade-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+    .grade-row .btn { padding: 4px 10px; min-height: 36px; font-size: 12px; }
+    .grade-row .btn.on { outline: 3px solid var(--navy); outline-offset: 1px; }
+    html.dark .grade-row .btn.on { outline-color: #fff; }
+    .watch-box { margin: 0 0 12px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--amber-soft); border: 1px solid rgba(217,119,6,0.3); font-size: 12.5px; }
+    .fc-card.no-anim { transition: none; }
+    .textarea-field { overflow-y: hidden; }
+    #printArea { display: none; }
+    @media (pointer: coarse) { body.typing .bottom-nav { display: none !important; } }
+    @media (max-width: 639px) {
+      .card { margin-bottom: 10px; }
+      #controlCard { padding: 10px; }
+      #controlCard .timer-label, .brand-sub { display: none; }
+      #controlCard .timer-row { padding: 6px 8px; margin-top: 4px; gap: 6px; }
+      #controlCard .practice-progress { margin-top: 6px; padding: 6px 10px; }
+      #controlCard .practice-progress-meta { margin-bottom: 4px; }
+      .scanner-caveat { display: none; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 9mm; }
+      html, body { background: #fff !important; color: #000 !important; overflow: visible !important; }
+      body > *:not(#printArea) { display: none !important; }
+      #printArea { display: block !important; font-size: 9.5pt; line-height: 1.32;
+        --text:#000; --text-muted:#333; --border:#999; --surface:#fff; --surface-alt:#fff; --navy:#000; --teal:#000; --rose:#000; --amber-soft:#fff; --rose-soft:#fff; }
+      .sheet { break-before: page; } .sheet:first-child { break-before: auto; }
+      .sheet h2 { font-size: 13pt; margin: 0 0 6px; padding: 4px 8px; border-left: 10px solid; }
+      .sheet h3 { font-size: 10.5pt; margin: 8px 0 3px; break-after: avoid; }
+      .sheet table { font-size: 9pt; } .sheet td { padding: 2px 4px; vertical-align: top; border: 1px solid #aaa; }
+      .sheet tr, .sheet li, .sheet .pair { break-inside: avoid; }
+      .sheet ol, .sheet ul { margin: 0; padding-left: 16px; font-size: 9.5pt !important; line-height: 1.35 !important; }
+      .sheet .card { border: 0; box-shadow: none; padding: 0; margin: 0 0 6px; }
+      .sheet .card-title { font-size: 11pt; margin: 4px 0; }
+      .sheet .source-box, .sheet .card div { font-size: 9.5pt !important; padding: 2px 4px; }
+      .sheet .cols { columns: 2; column-gap: 14px; }
+      .sheet .pair { margin-bottom: 5px; white-space: pre-line; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">VE3</div>
+        <div style="min-width:0">
+          <h1 class="brand-title">Ôn Thi Final Test — Dịch Việt–Anh 3</h1>
+          <p class="brand-sub">ĐH Đà Lạt • Quá trình 5.7 → Mục tiêu B (≥ 8.3) • Đủ 8 Unit + 3 Đề Cô Gửi</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="top-nav" aria-label="Điều hướng chính">
+        <button class="top-tab-btn" data-tab="practice" onclick="switchTab('practice')">✍️ Luyện dịch</button>
+        <button class="top-tab-btn" data-tab="vocab" onclick="switchTab('vocab')">📚 Từ vựng</button>
+        <button class="top-tab-btn" data-tab="formulas" onclick="switchTab('formulas')">🛡️ Công thức & 10 Lỗi</button>
+        <button class="top-tab-btn" data-tab="plan" onclick="switchTab('plan')">📅 Lộ trình & Giấy</button>
+        <button class="top-tab-btn" data-tab="score" onclick="switchTab('score')">🎯 Tính điểm</button>
+      </nav>
+
+      <button class="dark-btn" onclick="toggleDarkMode()" aria-label="Chế độ ban đêm">
+        <span id="darkIcon">🌙</span><span id="darkLabel">Tối</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== READINESS PROGRESS STRIP ==================== -->
+  <div class="readiness-strip">
+    <div class="readiness-inner">
+      <span id="daysLeft" class="kpi-pill"></span>
+      <button id="todayBtn" class="btn btn-primary" onclick="goNext()">▶ Làm tiếp</button>
+      <span id="streakPill" class="kpi-pill"></span>
+      <div class="kpi-group">
+        <span class="kpi-pill">✍️ 3 đề cô gửi: <strong id="statDrafts">0/15</strong></span>
+        <span class="kpi-pill">📚 Từ thuộc: <strong id="statVocab">0/123</strong></span>
+        <span class="kpi-pill">📅 Lộ trình: <strong id="statPlan">0/12</strong></span>
+      </div>
+      <span class="offline-badge">✓ Offline • Auto-Save</span>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-wrap">
+
+    <!-- =====================================================
+         TAB 1: LUYỆN DỊCH (3 NHÓM: ĐỀ CÔ GỬI, HEADLINES, 8 UNIT)
+         ===================================================== -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="card" id="controlCard">
+        <!-- Group Selector -->
+        <div class="pill-strip" style="margin-bottom:8px">
+          <button class="pill" id="grpBtn-teacher" onclick="selectGroup('teacher')">🔥 Nhóm 1: Đề cô gửi (3 bài)</button>
+          <button class="pill" id="grpBtn-hl" onclick="selectGroup('hl')">📰 Nhóm 2: Headlines & Leads</button>
+          <button class="pill" id="grpBtn-units" onclick="selectGroup('units')">📘 Nhóm 3: Đủ 8 Unit Giáo trình</button>
+        </div>
+
+        <!-- Article Sub-Selector -->
+        <div id="articleSelectorStrip" class="pill-strip"></div>
+
+        <!-- 90-Minute Exam Timer -->
+        <div class="timer-row">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="timer-label" style="font-size:12px;font-weight:700;color:var(--text-muted)">⏱️ ĐỒNG HỒ 90P:</span>
+            <span id="timerDisplay" class="timer-clock">90:00</span>
+            <span id="timerPhase" class="badge badge-sky">0–8p: Đọc & gạch S+V</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button id="timerStartBtn" class="btn btn-primary" style="padding:6px 12px;min-height:34px" onclick="toggleTimer()">Bắt đầu</button>
+            <button class="btn btn-ghost" style="padding:6px 12px;min-height:34px" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+
+        <!-- Live Practice Progress -->
+        <div class="practice-progress" aria-live="polite">
+          <div class="practice-progress-meta">
+            <span id="practiceProgressText">0/53 phần đã bắt đầu</span>
+            <span id="practiceProgressGroup">Nhóm Đề cô gửi: 0/15</span>
+          </div>
+          <div class="progress-track"><div id="practiceProgressBar" class="progress-fill" style="width:0%"></div></div>
+        </div>
+        <p class="scanner-caveat">Máy quét chỉ bắt lỗi theo mẫu: ✅ <strong>không</strong> có nghĩa là dịch đúng, đủ ý. Luôn đối chiếu đáp án rồi tự chấm.</p>
+      </div>
+
+      <!-- Current Article Title & Actions -->
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 10px">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px">
+            <span id="artBadge" class="badge badge-teal"></span>
+            <span id="artProgressBadge" class="badge badge-sky"></span>
+          </div>
+          <h2 id="artTitle" style="margin:0;font-size:16px;font-weight:800"></h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+          <button id="copyArtBtn" class="btn btn-teal-soft" style="padding:6px 11px;min-height:36px;font-size:12px" onclick="copyCurrentArticle()">📋 Copy trọn bài chấm AI</button>
+          <button id="undoClearBtn" class="btn btn-ghost hidden" style="padding:6px 11px;min-height:36px;font-size:12px" onclick="undoClear()">↩️ Khôi phục nháp</button>
+          <button id="clearArtBtn" class="btn btn-rose-soft" style="padding:6px 11px;min-height:36px;font-size:12px" onclick="clearCurrentArticle()">🗑️ Xóa nháp bài này</button>
+        </div>
+      </div>
+
+      <!-- Practice Blocks Container -->
+      <div id="watchBox" class="watch-box hidden"></div>
+      <div id="practiceBlocks"></div>
+    </section>
+
+    <!-- =====================================================
+         TAB 2: TỪ VỰNG & FLASHCARDS (123 CỤM TỪ + ĐỦ 14 BỘ 2026)
+         ===================================================== -->
+    <section id="tab-vocab" class="tab-panel hidden">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <input id="vocabSearch" class="input-field" style="flex:1;min-width:220px" type="text" oninput="renderVocab()" placeholder="🔍 Tra nhanh tiếng Việt/Anh (VD: khí nhà kính, Bộ Công an, Ngân hàng Nhà nước...)" />
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button id="modeTableBtn" class="btn btn-primary" onclick="setVocabMode('table')">📋 Bảng tra</button>
+            <button id="modeFlashBtn" class="btn btn-ghost" onclick="setVocabMode('flashcard')">🃏 Flashcard 3D</button>
+            <button id="filterUnmasteredBtn" class="btn btn-ghost" onclick="toggleUnmasteredOnly()">🎯 Chưa thuộc</button>
+          </div>
+        </div>
+
+        <!-- 11 Category Pills -->
+        <div id="vocabCatStrip" class="pill-strip" style="margin-bottom:10px"></div>
+
+        <!-- Progress -->
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="progress-track" style="flex:1"><div id="vocabProgressBar" class="progress-fill" style="width:0%"></div></div>
+          <span id="vocabProgressText" style="font-size:12.5px;font-weight:800;color:var(--teal);flex-shrink:0">0/0</span>
+        </div>
+      </div>
+
+      <!-- Table View -->
+      <div id="vocabTableView" class="grid-2"></div>
+
+      <!-- Flashcard 3D View -->
+      <div id="vocabFlashcardView" class="hidden" style="max-width:580px;margin:0 auto">
+        <!-- Proper Empty State (cannot flip empty card) -->
+        <div id="fcEmptyState" class="card hidden" style="text-align:center;padding:30px 20px">
+          <div style="font-size:32px;margin-bottom:8px">🎉</div>
+          <h3 style="margin:0 0 6px;font-size:17px">Không còn thẻ nào cần ôn trong mục này!</h3>
+          <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px">Bạn đã đánh dấu thuộc tất cả từ vựng khớp bộ lọc hiện tại.</p>
+          <button class="btn btn-primary" onclick="resetVocabFilters()">Xem lại toàn bộ từ vựng</button>
+        </div>
+
+        <div id="fcCardWrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;gap:8px;flex-wrap:wrap">
+            <span id="fcCounter">Thẻ 1 / 1</span>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span id="fcMasterBadge" class="badge"></span>
+              <span id="fcCatBadge" class="badge badge-teal"></span>
+            </div>
+          </div>
+          <div class="fc-scene" onclick="flipCard()">
+            <div id="fcCard" class="fc-card">
+              <div class="fc-face fc-front">
+                <span class="badge badge-amber" style="margin-bottom:10px">TIẾNG VIỆT • CHẠM HOẶC SPACE ĐỂ LẬT</span>
+                <h3 id="fcFront" style="margin:0;font-size:21px;font-weight:800"></h3>
+                <p style="font-size:12px;color:var(--text-muted);margin:14px 0 0">Nhẩm tiếng Anh trong 3 giây rồi chạm để kiểm tra</p>
+              </div>
+              <div class="fc-face fc-back">
+                <span id="fcPos" class="badge badge-teal" style="background:var(--teal);color:#fff;margin-bottom:8px"></span>
+                <h3 id="fcBackEn" style="margin:0 0 12px;font-size:20px;font-weight:800;color:#5eead4"></h3>
+                <p id="fcNote" style="margin:0;font-size:13.5px;color:#e2e8f0;background:rgba(255,255,255,0.1);padding:10px 14px;border-radius:10px;width:100%"></p>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+            <button class="btn btn-ghost" onclick="prevCard()">⬅️ Trước</button>
+            <button class="btn btn-amber" onclick="markCard(false)">🔄 Ôn lại</button>
+            <button class="btn btn-primary" onclick="markCard(true)">✅ Thuộc</button>
+            <button class="btn btn-ghost" onclick="nextCard()">Tiếp ➡️</button>
+          </div>
+          <p style="text-align:center;font-size:11.5px;color:var(--text-muted);margin-top:8px">Mẹo máy tính: Phím <code>←</code> / <code>→</code> chuyển thẻ • <code>Space</code> lật thẻ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 3: CÔNG THỨC, TRA NHANH, 18 PATTERNS & 10 LỖI CÁ NHÂN
+         ===================================================== -->
+    <section id="tab-formulas" class="tab-panel hidden">
+      <div class="grid-2">
+        <!-- Mục A1: 10 Quy tắc Headline -->
+        <div class="card">
+          <h2 class="card-title">📰 A1. 10 Quy Tắc Vàng Dịch Headline (0.5 pt • Tối đa 3p)</h2>
+          <div style="background:var(--rose-soft);border:1px solid rgba(225,29,72,0.3);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px">
+            <strong style="color:var(--rose)">🚫 3 LỆNH CẤM TUYỆT ĐỐI:</strong> (1) Bỏ sạch <code>a/an/the</code> • (2) Bỏ sạch <code>is/are/was/were/has/have/will</code> • (3) <strong>KHÔNG dấu chấm (.)</strong> cuối tiêu đề.
+          </div>
+          <ol style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">
+            <li><strong>Việc đã xảy ra / Chủ động:</strong> Dùng Hiện tại đơn <code>S + V(s/es)</code>.</li>
+            <li><strong>Bị động:</strong> Bỏ <em>to be</em>, chỉ giữ <code>V3/ed</code> (VD: <em>Five Arrested in Robbery</em>).</li>
+            <li><strong>Tương lai / Dự kiến:</strong> Dùng <code>to + V</code> (cấm <code>will</code> — VD: <em>Police to Hunt Killer</em>).</li>
+            <li><strong>Đang diễn ra:</strong> Bỏ <em>to be</em>, chỉ giữ <code>V-ing</code> (VD: <em>Trade Figures Improving</em>).</li>
+            <li><strong>Cụm danh từ nén (H4):</strong> Không thêm <em>Is</em> (VD: <em>China's Opening-Up Policy</em>).</li>
+            <li><strong>Thay "and" bằng dấu phẩy (,):</strong> <em>Vietnam, US Enhance Ties</em>.</li>
+            <li><strong>Nghi vấn / Tin đồn:</strong> Giữ nguyên dấu chấm hỏi <code>?</code> (VD: <em>AIDS Cure Found?</em>).</li>
+            <li><strong>Đưa chủ đề lên đầu bằng dấu hai chấm (:):</strong> <em>Environmental Pollution: World to Act</em>.</li>
+            <li><strong>Số liệu viết bằng chữ số:</strong> <code>5 Million</code>, <code>USD 50 Million</code>.</li>
+            <li><strong>Ưu tiên động từ báo chí ngắn:</strong> <em>boost, curb, hit, vow, urge, ban, eye</em>.</li>
+          </ol>
+        </div>
+
+        <!-- Mục A2: Công thức News Lead + Tra nhanh Nguồn tin/Xấp xỉ/Ngày tháng -->
+        <div class="card">
+          <h2 class="card-title">📐 A2. News Lead, Nguồn Tin, Xấp Xỉ & Số Liệu</h2>
+          <div style="font-size:13.5px;display:flex;flex-direction:column;gap:10px">
+            <div class="source-box">
+              <strong>1. 3 Khung mở đầu câu dài (Lead):</strong><br/>
+              • Bối cảnh: <code>Amid [N], S + V chính...</code><br/>
+              • Mục đích: <code>To ensure/support [O], S + V chính...</code><br/>
+              • Ngoại giao: <code>At the invitation of [A], [B] began a [X]-day official visit...</code>
+            </div>
+            <div style="background:var(--amber-soft);border:1px solid rgba(217,119,6,0.3);border-radius:10px;padding:10px 12px">
+              <strong>2. Khối Tra Nhanh (Chống lỗi bỏ sót nguồn tin số 1):</strong><br/>
+              • <strong>Động từ dẫn nguồn:</strong> <code>said, noted, stressed, emphasized, warned, urged, added, reported</code><br/>
+              • <strong>Trật tự:</strong> <code>According to [X], S + V.</code> HOẶC <code>S + V, [X] said.</code> (<strong style="color:var(--rose)">CẤM viết ghép cả hai!</strong>)<br/>
+              • <strong>Xấp xỉ & Ngày tháng:</strong> <code>nearly, over, around, about, more than</code> • <code>on Tuesday</code> • <code>November 10</code>
+            </div>
+            <div class="source-box">
+              <strong>3. Số liệu & Cơ quan (2026):</strong><br/>
+              • Thập phân dùng <strong>CHẤM (.)</strong> <code>6.6%</code> • Hàng nghìn dùng <strong>PHẨY (,)</strong> <code>782,000</code>.<br/>
+              • Có số đứng trước → <strong>KHÔNG -s</strong> (<code>16 million</code>); không có số → <strong>CÓ -s</strong> (<code>hundreds of millions of USD</code>).<br/>
+              • Tên Bộ/Sở: Viết tên tiếng Anh đầy đủ, bỏ viết tắt chưa chắc; đề 2026 dùng tên Sở mới nào dịch sát theo đề.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mục B: 18 High-Frequency Translation Patterns -->
+      <div class="card">
+        <h2 class="card-title">🧩 B. 18 High-Frequency Translation Patterns (Phủ Khắp 8 Unit)</h2>
+        <div id="patternsGrid" class="grid-2"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📒 Sổ lỗi của bạn (tự ghi mỗi lần quét)</h2>
+        <div id="errLogBox" style="font-size:13px"></div>
+      </div>
+
+      <!-- Mục C: 10-Error Personal Audit Checklist -->
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+          <h2 class="card-title" style="margin:0">🛡️ C. Bảng Kiểm 10 Lỗi Cá Nhân (15 Phút Cuối Giờ Thi)</h2>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span id="auditCount" class="badge badge-teal">0/10 đã soát</span>
+            <button id="resetAuditBtn" class="btn btn-ghost" style="padding:5px 10px;min-height:32px;font-size:12px" onclick="resetAudit()">Reset</button>
+          </div>
+        </div>
+        <div id="auditGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 4: LỘ TRÌNH 4 NGÀY, SAO LƯU JSON & 7 THẺ MÀU GIẤY
+         ===================================================== -->
+    <section id="tab-plan" class="tab-panel hidden">
+      <div class="card">
+        <h2 class="card-title">🖨️ In tài liệu mở mang vào phòng thi</h2>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:-4px 0 10px">Tự ghép từ dữ liệu trong app. Trong hộp thoại in chọn “Lưu dưới dạng PDF”, khổ A4, rồi đem file đi in.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="printSelect" class="select-field" style="flex:1;min-width:200px;width:auto" aria-label="Chọn thẻ cần in"></select>
+          <button id="printBtn" class="btn btn-primary" onclick="printPack()">🖨️ In / Lưu PDF</button>
+        </div>
+      </div>
+
+      <!-- Portable JSON Backup & Restore -->
+      <div class="card">
+        <div class="backup-tools">
+          <div>
+            <h2 class="card-title" style="margin:0 0 3px">💾 Sao lưu & Chuyển tiến độ (Điện thoại ↔ Máy tính)</h2>
+            <div style="font-size:12px;color:var(--text-muted)">Xuất/nhập toàn bộ nháp dịch, từ đã thuộc, checklist và điểm số dạng JSON offline.</div>
+          </div>
+          <div class="backup-tools-actions">
+            <button class="btn btn-primary" onclick="exportProgress()">⬇️ Tải bản sao</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('backupImportInput').click()">⬆️ Nhập bản sao</button>
+            <input id="backupImportInput" class="hidden" type="file" accept="application/json,.json" onchange="importProgressFile(this.files && this.files[0])" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Day Action Plan -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 class="card-title" style="margin:0">📅 Lộ Trình 4 Ngày (14/12 – 17/12)</h2>
+          <span id="planProgressText" style="font-size:13.5px;font-weight:800;color:var(--teal)">0%</span>
+        </div>
+        <div class="progress-track"><div id="planProgressBar" class="progress-fill" style="width:0%"></div></div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:8px 0 0">Phân bổ 6 tiếng/ngày: Sáng & Tối ôn VE3 (70%) • Chiều ôn Môi trường & Phát triển (30%) khớp lịch thi 18/12.</p>
+      </div>
+      <div id="planDaysGrid" class="grid-2"></div>
+
+      <!-- 7-Tab Open-Book Paper Dossier Checklist -->
+      <div class="card" style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 class="card-title" style="margin:0">🖨️ Checklist Bộ Tài Liệu Giấy Open-Book (7 Thẻ Màu)</h2>
+          <span id="paperCount" class="badge badge-teal">0/7 sẵn sàng</span>
+        </div>
+        <div id="paperChecklistGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 5: TÍNH ĐIỂM MỤC TIÊU VE3 (CHUẨN QUY CHẾ ĐH ĐÀ LẠT)
+         ===================================================== -->
+    <section id="tab-score" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">🎯 Tính Điểm Tổng Kết VE3 (Quy chế ĐH Đà Lạt)</h2>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:-4px 0 12px">50% Quá Trình + 50% Cuối Kỳ • Thang 5 bậc DLU: A (8.5–10) • B (7.0–8.4) • C (5.5–6.9) • D (4.0–5.4) • F (&lt;4.0)</p>
+
+          <!-- Toggle Direct vs 3-Column Mode -->
+          <div style="display:flex;gap:6px;margin-bottom:14px">
+            <button id="scoreModeDirectBtn" class="btn btn-primary" style="flex:1" onclick="setScoreMode('direct')">Nhập điểm QT trực tiếp</button>
+            <button id="scoreModeDetailBtn" class="btn btn-ghost" style="flex:1" onclick="setScoreMode('detail')">Nhập chi tiết 3 cột</button>
+          </div>
+
+          <!-- Direct Input -->
+          <div id="scoreDirectBox" style="margin-bottom:14px">
+            <label for="procDirectInput" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">Điểm Quá Trình (50%):</label>
+            <input id="procDirectInput" class="input-field" type="text" inputmode="decimal" autocomplete="off" value="5.7" oninput="calcScore()" style="font-size:18px;font-weight:800" />
+          </div>
+
+          <!-- Detailed 3-Column Input -->
+          <div id="scoreDetailBox" class="hidden" style="margin-bottom:14px">
+            <div class="grid-3">
+              <div>
+                <label for="colClass" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Hoạt động lớp (20%)</label>
+                <input id="colClass" class="input-field" type="text" inputmode="decimal" autocomplete="off" value="7.5" oninput="calcScore()" />
+              </div>
+              <div>
+                <label for="colTest1" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Test 1 (15%)</label>
+                <input id="colTest1" class="input-field" type="text" inputmode="decimal" autocomplete="off" value="4.5" oninput="calcScore()" />
+              </div>
+              <div>
+                <label for="colTest2" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Test 2 (15%)</label>
+                <input id="colTest2" class="input-field" type="text" inputmode="decimal" autocomplete="off" value="4.8" oninput="calcScore()" />
+              </div>
+            </div>
+            <p style="font-size:12.5px;color:var(--teal);font-weight:700;margin:8px 0 0">→ Điểm Quá Trình quy đổi (50%): <span id="procComputedText">5.79</span> / 10</p>
+          </div>
+
+          <!-- Exam Target Status Box -->
+          <div class="score-goal-note">
+            <strong>🎯 Mốc điểm bài thi cuối kỳ (90 phút):</strong> <span id="examTargetRule">C ≥ 5.3/10 • B mục tiêu ≥ 8.3/10</span>
+            <div id="examTargetStatus" style="margin-top:4px;font-weight:700"></div>
+          </div>
+
+          <!-- Final Exam Slider -->
+          <div style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <label for="finalSlider" style="font-size:13px;font-weight:700">Điểm Thi Cuối Kỳ dự kiến (50%):</label>
+              <span id="finalSliderVal" style="font-size:20px;font-weight:800;color:var(--teal)">8.3</span>
+            </div>
+            <input id="finalSlider" type="range" min="0" max="10" step="0.1" value="8.3" oninput="calcScore()" />
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:4px">
+              <span>0.0</span><span>5.3 (C)</span><span>7.3 (C cao)</span><span>8.3 (B)</span><span>10.0</span>
+            </div>
+          </div>
+
+          <!-- DLU Rounding Toggle -->
+          <label class="check-item" style="margin-bottom:14px;padding:9px 12px">
+            <input id="roundingToggle" type="checkbox" checked onchange="calcScore()" />
+            <span style="font-size:12.5px"><strong>Áp dụng làm tròn 1 chữ số thập phân</strong> (Điều 22 Quy chế ĐH Đà Lạt / TT 08/2021: <code>6.95 → 7.0 = B</code>)</span>
+          </label>
+
+          <!-- Live Result Banner -->
+          <div style="background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:11.5px;text-transform:uppercase;color:#cbd5e1;font-weight:700">Điểm Tổng Kết</div>
+              <div id="totalScoreText" style="font-size:36px;font-weight:800;color:#5eead4;line-height:1.1">7.0</div>
+              <div id="roundedScoreNote" style="font-size:11.5px;color:#cbd5e1;margin-top:3px">Điểm gốc chưa làm tròn: 7.00</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:11.5px;text-transform:uppercase;color:#cbd5e1;font-weight:700">Điểm Chữ DLU</div>
+              <span id="gradeLetterBadge" style="display:inline-block;margin-top:4px;padding:4px 18px;border-radius:10px;font-size:24px;font-weight:800;background:var(--teal);color:#fff">B</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestones Table -->
+        <div class="card">
+          <h2 class="card-title">📊 Mốc Điểm Cuối Kỳ Tối Thiểu Cần Đạt (50/50)</h2>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr><th>Mục tiêu DLU</th><th>Tổng kết</th><th>Cần thi cuối kỳ</th><th>Đánh giá</th></tr>
+              </thead>
+              <tbody id="milestoneTbody"></tbody>
+            </table>
+          </div>
+          <div class="model-box" style="margin-top:14px">
+            <strong>💡 Chiến thuật 80/20 kéo 5.7 lên B (8.3+):</strong> Không cần dịch hoa mỹ C1/C2. Bảo toàn tuyệt đối Đoạn 1 (Lead) & Đoạn 3–4 (5.0–5.5đ), giữ đủ 100% số liệu & nguồn tin, khóa chuẩn song song <code>A, B, and C</code>, và dư trọn <strong>15 phút cuối</strong> soát 10 lỗi cá nhân.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="bottom-nav" aria-label="Điều hướng di động">
+    <button class="bottom-tab-btn" data-tab="practice" onclick="switchTab('practice')"><span class="icon">✍️</span><span>Luyện dịch</span></button>
+    <button class="bottom-tab-btn" data-tab="vocab" onclick="switchTab('vocab')"><span class="icon">📚</span><span>Từ vựng</span></button>
+    <button class="bottom-tab-btn" data-tab="formulas" onclick="switchTab('formulas')"><span class="icon">🛡️</span><span>Công thức</span></button>
+    <button class="bottom-tab-btn" data-tab="plan" onclick="switchTab('plan')"><span class="icon">📅</span><span>Lộ trình</span></button>
+    <button class="bottom-tab-btn" data-tab="score" onclick="switchTab('score')"><span class="icon">🎯</span><span>Tính điểm</span></button>
+  </nav>
+
+  <div id="printArea"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       DATA 1: PRACTICE SETS (3 TEACHER + 1 HEADLINES/LEADS + 8 UNITS = 12)
+       (All original IDs t1_h..u8_p3 preserved 100% for localStorage safety)
+       ===================================================================== */
+    const PRACTICE_SETS = [
+      // --- NHÓM 1: ĐỀ CÔ GỬI (LUYỆN DỊCH.docx) ---
+      {
+        id: 't1', group: 'teacher', label: 'Đề 1: Chuyển đổi xanh',
+        badge: 'Đề cô gửi • Unit 6 + Unit 2',
+        title: 'Doanh nghiệp Việt Nam đẩy mạnh chuyển đổi xanh để mở rộng xuất khẩu',
+        blocks: [
+          { id: 't1_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Doanh nghiệp Việt Nam đẩy mạnh chuyển đổi xanh để mở rộng xuất khẩu',
+            hints: '• Đẩy mạnh: accelerate / promote • Chuyển đổi xanh: green transition • Mở rộng xuất khẩu: expand exports • Bẫy: Bỏ a/an/the, bỏ to be/has/will, KHÔNG dấu chấm cuối.',
+            model: 'Vietnamese Enterprises Accelerate Green Transition to Expand Exports',
+            note: 'Khung H1 (S + V hiện tại đơn + O + to V).',
+            requiredTokens: [] },
+          { id: 't1_p1', label: 'Đoạn 1 (Lead)', pts: '2.0 pts', isHl: false,
+            vi: 'Trong bối cảnh các thị trường nhập khẩu lớn ngày càng siết chặt tiêu chuẩn môi trường, nhiều doanh nghiệp xuất khẩu tại Việt Nam đang chủ động đầu tư vào công nghệ sạch và quy trình sản xuất bền vững nhằm duy trì khả năng cạnh tranh.',
+            hints: '• Trong bối cảnh: Amid... • Siết chặt tiêu chuẩn môi trường: increasingly stringent environmental standards • Chủ động đầu tư: proactively invest in • Quy trình sản xuất bền vững: sustainable production processes.',
+            model: 'Amid increasingly stringent environmental standards in major import markets, many Vietnamese exporting enterprises are proactively investing in clean technology and sustainable production processes to maintain their competitiveness.',
+            note: 'Mở đầu bằng cụm giới từ Amid... để chốt ngay S + V chính.',
+            requiredTokens: [] },
+          { id: 't1_p2', label: 'Đoạn 2', pts: '2.0 pts', isHl: false,
+            vi: 'Theo Hiệp hội Doanh nghiệp Xuất khẩu Việt Nam, hơn 60% doanh nghiệp trong các ngành dệt may, da giày và chế biến nông sản đã bắt đầu áp dụng các tiêu chuẩn giảm phát thải khí nhà kính và sử dụng năng lượng tái tạo trong sản xuất.',
+            hints: '• Hiệp hội DN Xuất khẩu VN: Vietnam Association of Exporting Enterprises • Dệt may, da giày, chế biến nông sản: textile, footwear, and agricultural processing sectors • Giảm phát thải khí nhà kính: greenhouse gas emission reduction • Năng lượng tái tạo: renewable energy.',
+            model: 'According to the Vietnam Association of Exporting Enterprises, over 60% of businesses in the textile, footwear, and agricultural processing sectors have begun adopting greenhouse gas emission reduction standards and using renewable energy in production.',
+            note: 'Song song 2 cụm V-ing: adopting ... and using ...',
+            requiredTokens: [{ label: '60%', patterns: [/60\s*%|60\s+percent/i] }] },
+          { id: 't1_p3', label: 'Đoạn 3', pts: '2.5 pts', isHl: false,
+            vi: 'Tại diễn đàn thương mại quốc tế tổ chức ở Thành phố Hồ Chí Minh tuần trước, đại diện Bộ Công Thương nhấn mạnh rằng chuyển đổi xanh không còn là lựa chọn mà đã trở thành yêu cầu bắt buộc nếu doanh nghiệp muốn tham gia sâu hơn vào chuỗi cung ứng toàn cầu.',
+            hints: '• Tổ chức ở TP.HCM: rút gọn V3/ed "held in Ho Chi Minh City" (CẤM was held!) • Bộ Công Thương: Ministry of Industry and Trade • Yêu cầu bắt buộc: mandatory requirement • Chuỗi cung ứng toàn cầu: the global supply chain.',
+            model: 'At an international trade forum held in Ho Chi Minh City last week, a representative of the Ministry of Industry and Trade emphasized that green transition is no longer an option but has become a mandatory requirement if enterprises wish to participate more deeply in the global supply chain.',
+            note: 'Rút gọn "held in..." để tránh lỗi Hai động từ chính (Double Main Verbs).',
+            requiredTokens: [{ label: 'Ho Chi Minh City / HCMC', patterns: [/ho chi minh|hcmc/i] }] },
+          { id: 't1_p4', label: 'Đoạn 4', pts: '3.0 pts', isHl: false,
+            vi: 'Để hỗ trợ cộng đồng doanh nghiệp vượt qua khó khăn về vốn và kỹ thuật, Chính phủ đang triển khai nhiều gói tín dụng ưu đãi, đồng thời tăng cường đào tạo nhân lực chất lượng cao, tư vấn chuyển giao công nghệ và kết nối đối tác quốc tế.',
+            hints: '• Gói tín dụng ưu đãi: preferential credit packages • Triển khai: roll out • Bẫy song song (3.0 pts): high-quality human resource training, technology transfer consultancy, and international partner connectivity.',
+            model: 'To support the business community in overcoming financial and technical challenges, the Government is rolling out preferential credit packages while strengthening high-quality human resource training, technology transfer consultancy, and international partner connectivity.',
+            note: 'Đoạn 3.0 điểm: Khóa chặt song song A, B, and C.',
+            requiredTokens: [] }
+        ]
+      },
+      {
+        id: 't2', group: 'teacher', label: 'Đề 2: Người cao tuổi',
+        badge: 'Đề cô gửi • Unit 4 + Unit 7',
+        title: 'Nâng cao chất lượng chăm sóc sức khỏe cho người cao tuổi tại cộng đồng',
+        blocks: [
+          { id: 't2_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Nâng cao chất lượng chăm sóc sức khỏe cho người cao tuổi tại cộng đồng',
+            hints: '• Nâng cao: Improving / Enhancing • Tại cộng đồng: community-based • Người cao tuổi: Elderly / Older Adults • Bỏ sạch mạo từ, KHÔNG dấu chấm cuối.',
+            model: 'Improving Community-Based Healthcare Quality for Older Adults',
+            note: 'Khung H4 (V-ing + cụm danh từ), lược bỏ sạch mạo từ "the" chuẩn Headline.',
+            requiredTokens: [] },
+          { id: 't2_p1', label: 'Đoạn 1 (Lead)', pts: '1.5 pts', isHl: false,
+            vi: 'Việt Nam đang bước vào giai đoạn già hóa dân số với tốc độ nhanh, đặt ra nhiều thách thức lớn đối với hệ thống an sinh xã hội và dịch vụ y tế cơ sở.',
+            hints: '• Già hóa dân số nhanh: rapid population aging • Đặt ra thách thức lớn: posing major challenges to • An sinh xã hội: social security system • Y tế cơ sở: grassroots healthcare services.',
+            model: 'Vietnam is entering a period of rapid population aging, posing major challenges to the social security system and grassroots healthcare services.',
+            note: 'Nối hệ quả bằng phân từ ", posing...".',
+            requiredTokens: [] },
+          { id: 't2_p2', label: 'Đoạn 2', pts: '2.5 pts', isHl: false,
+            vi: 'Theo thống kê của Bộ Y tế, cả nước hiện có hơn 16 triệu người cao tuổi, chiếm khoảng 16% tổng dân số, trong đó phần lớn sinh sống ở khu vực nông thôn và mắc ít nhất một bệnh mạn tính như tăng huyết áp hoặc đái tháo đường.',
+            hints: '• Bộ Y tế: Ministry of Health • Hơn 16 triệu: over 16 million (CẤM millions!) • Chiếm: accounting for • Bệnh mạn tính: chronic disease • Tăng huyết áp / đái tháo đường: hypertension / diabetes.',
+            model: 'According to statistics from the Ministry of Health, the country currently has over 16 million elderly people, accounting for about 16% of the total population, most of whom live in rural areas and suffer from at least one chronic disease such as hypertension or diabetes.',
+            note: 'Kết hợp ", accounting for..." và ", most of whom...".',
+            requiredTokens: [
+              { label: '16 million', patterns: [/16\s*million|sixteen\s*million/i] },
+              { label: '16%', patterns: [/16\s*%|16\s+percent/i] }
+            ] },
+          { id: 't2_p3', label: 'Đoạn 3', pts: '2.5 pts', isHl: false,
+            vi: 'Nhằm bảo đảm mọi người cao tuổi đều được tiếp cận dịch vụ y tế công bằng và kịp thời, ngành y tế đang mở rộng mô hình bác sĩ gia đình, tổ chức khám sức khỏe định kỳ miễn phí và lập hồ sơ quản lý sức khỏe điện tử cho người dân.',
+            hints: '• Công bằng và kịp thời: equitable and timely • Mô hình bác sĩ gia đình: family doctor model • Khám định kỳ miễn phí: free periodic health check-ups • Hồ sơ sức khỏe điện tử: electronic health records.',
+            model: 'To ensure that all elderly people have equitable and timely access to healthcare services, the health sector is expanding the family doctor model, organizing free periodic health check-ups, and establishing electronic health records for residents.',
+            note: 'Chuỗi song song V-ing: expanding, organizing, and establishing.',
+            requiredTokens: [] },
+          { id: 't2_p4', label: 'Đoạn 4', pts: '3.0 pts', isHl: false,
+            vi: 'Bên cạnh nỗ lực của Nhà nước, các tổ chức xã hội và chính quyền địa phương cũng tích cực xây dựng các câu lạc bộ dưỡng sinh, hỗ trợ phục hồi chức năng tại nhà và tập huấn kỹ năng chăm sóc người cao tuổi cho người thân trong gia đình, góp phần giúp người cao tuổi sống vui, sống khỏe và hòa nhập cộng đồng.',
+            hints: '• Câu lạc bộ dưỡng sinh: wellness clubs • Phục hồi chức năng tại nhà: home-based rehabilitation • Hòa nhập cộng đồng: integrate into the community (CẤM integrate with!).',
+            model: 'Alongside the State\'s efforts, social organizations and local authorities are also actively establishing wellness clubs, supporting home-based rehabilitation, and providing elderly care skills training for family members, helping older adults live happy and healthy lives and integrate into the community.',
+            note: 'Khóa giới từ integrate into và song song 3 động từ V-ing.',
+            requiredTokens: [] }
+        ]
+      },
+      {
+        id: 't3', group: 'teacher', label: 'Đề 3: VN – Australia',
+        badge: 'Đề cô gửi • Unit 5 (Ngoại giao)',
+        title: 'Việt Nam và Australia thúc đẩy hợp tác thực chất trong khuôn khổ Đối tác Chiến lược Toàn diện',
+        blocks: [
+          { id: 't3_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Việt Nam và Australia thúc đẩy hợp tác thực chất trong khuôn khổ Đối tác Chiến lược Toàn diện',
+            hints: '• Dùng dấu phẩy thay "and": Vietnam, Australia • Hợp tác thực chất: substantive cooperation • Đối tác Chiến lược Toàn diện: Comprehensive Strategic Partnership.',
+            model: 'Vietnam, Australia Promote Substantive Cooperation Under Comprehensive Strategic Partnership',
+            note: 'Dấu phẩy thay "and" chuẩn báo chí quốc tế.',
+            requiredTokens: [] },
+          { id: 't3_p1', label: 'Đoạn 1 (Lead)', pts: '2.0 pts', isHl: false,
+            vi: 'Nhận lời mời của Thủ tướng Chính phủ Việt Nam, Thủ tướng Australia đã bắt đầu chuyến thăm chính thức Việt Nam trong ba ngày, từ ngày 10 đến 12/11, nhằm củng cố lòng tin chính trị và mở rộng hợp tác song phương trên nhiều lĩnh vực.',
+            hints: '• Nhận lời mời của: At the invitation of • Chuyến thăm 3 ngày: a three-day official visit (không -s ở day) • Lòng tin chính trị: political trust • Hợp tác song phương: bilateral cooperation.',
+            model: 'At the invitation of the Prime Minister of Vietnam, the Australian Prime Minister began a three-day official visit to Vietnam from November 10 to 12 to strengthen political trust and expand bilateral cooperation across multiple fields.',
+            note: 'Cụm ngoại giao kinh điển: At the invitation of...',
+            requiredTokens: [
+              { label: '10', patterns: [/\b10\b/] },
+              { label: '12', patterns: [/\b12\b/] },
+              { label: 'November', patterns: [/november|nov\.?/i] }
+            ] },
+          { id: 't3_p2', label: 'Đoạn 2', pts: '2.5 pts', isHl: false,
+            vi: 'Tại cuộc hội đàm chính thức diễn ra sáng 11/11 ở Hà Nội, hai nhà lãnh đạo bày tỏ hài lòng trước sự phát triển mạnh mẽ và hiệu quả của quan hệ hai nước kể từ khi nâng cấp lên Đối tác Chiến lược Toàn diện, đặc biệt trong các lĩnh vực thương mại, đầu tư, giáo dục và ứng phó với biến đổi khí hậu.',
+            hints: '• Diễn ra sáng 11/11: rút gọn "held on the morning of November 11" (CẤM was held!) • Bày tỏ hài lòng trước: express satisfaction with • Quan hệ hai nước: bilateral ties.',
+            model: 'At the official talks held on the morning of November 11 in Hanoi, the two leaders expressed satisfaction with the strong and effective development of bilateral ties since they were upgraded to a Comprehensive Strategic Partnership, particularly in trade, investment, education, and climate change response.',
+            note: 'Rút gọn "held on..." giúp câu chỉ có 1 động từ chính.',
+            requiredTokens: [
+              { label: 'November 11', patterns: [/november\s*11|11\s*november|nov\.?\s*11/i] },
+              { label: 'Hanoi', patterns: [/hanoi/i] }
+            ] },
+          { id: 't3_p3', label: 'Đoạn 3', pts: '2.0 pts', isHl: false,
+            vi: 'Hai bên nhất trí tiếp tục duy trì trao đổi đoàn cấp cao và các cấp, đồng thời đẩy mạnh hợp tác quốc phòng – an ninh, kinh tế số, chuyển đổi năng lượng xanh và giao lưu nhân dân.',
+            hints: '• Trao đổi đoàn cấp cao và các cấp: high-level and all-level delegation exchanges • Kinh tế số: digital economy • Chuyển đổi năng lượng xanh: green energy transition • Giao lưu nhân dân: people-to-people exchanges.',
+            model: 'The two sides agreed to continue maintaining high-level and all-level delegation exchanges while promoting cooperation in defense and security, the digital economy, green energy transition, and people-to-people exchanges.',
+            note: 'Nối vế "đồng thời đẩy mạnh" bằng while promoting...',
+            requiredTokens: [] },
+          { id: 't3_p4', label: 'Đoạn 4', pts: '3.0 pts', isHl: false,
+            vi: 'Phát biểu tại cuộc họp báo chung sau hội đàm, Thủ tướng Australia khẳng định Việt Nam là một trong những đối tác quan trọng hàng đầu của Australia tại khu vực Đông Nam Á, đồng thời cam kết tiếp tục hỗ trợ Việt Nam đào tạo nguồn nhân lực chất lượng cao và thực hiện các mục tiêu phát triển bền vững.',
+            hints: '• Họp báo chung: joint press conference • Một trong những đối tác: one of Australia\'s most important partners (nhớ -s ở partners! CẤM "top important") • Mục tiêu phát triển bền vững: sustainable development goals.',
+            model: 'Speaking at a joint press conference after the talks, the Australian Prime Minister affirmed that Vietnam is one of Australia\'s most important partners in Southeast Asia, while committing to continue supporting Vietnam in training high-quality human resources and achieving sustainable development goals.',
+            note: 'Nhớ -s sau "one of..." và song song training ... and achieving ...',
+            requiredTokens: [{ label: 'Southeast Asia', patterns: [/southeast asia|south-east asia/i] }] }
+        ]
+      },
+
+      // --- NHÓM 2: HEADLINES & LEADS (TRANG 1–4) ---
+      {
+        id: 'hl_set', group: 'hl', label: '12 Headlines + 3 News Leads',
+        badge: 'Giáo trình Trang 1–4 • Nền tảng sống còn',
+        title: 'Luyện 12 Câu Headlines Chuẩn Báo Chí & 3 Đoạn News Leads Tiêu Biểu',
+        blocks: [
+          { id: 'hl_1', label: 'Headlines 1–4', pts: 'Trang 2', isHl: true,
+            vi: '1. Cảnh báo lũ lụt tại Việt Nam\n2. Doanh nghiệp nhỏ đóng cửa\n3. Chính phủ phát động chiến dịch cải tổ giáo dục\n4. Trẻ thất lạc được tìm thấy an toàn',
+            hints: '• Bỏ a/an/the, bỏ to be, KHÔNG dấu chấm cuối. • Phát động chiến dịch cải tổ: launch education reform drive • Được tìm thấy an toàn: found safe.',
+            model: '1. Flood Warning in Vietnam\n2. Small Businesses Close\n3. Government Launches Education Reform Campaign\n4. Missing Child Found Safe',
+            note: 'Câu 4 dùng bị động rút gọn V3/ed (Found Safe).',
+            requiredTokens: [] },
+          { id: 'hl_2', label: 'Headlines 5–8', pts: 'Trang 2', isHl: true,
+            vi: '5. Chỉ số thương mại đang được cải thiện\n6. Số người chết đã tăng lên 5 triệu\n7. Cảnh sát sẽ truy tìm kẻ giết người\n8. Năm người bị bắt trong vụ cướp',
+            hints: '• Đang được cải thiện: Improving (bỏ are) • Tăng lên: Rises to (hiện tại đơn) • Sẽ truy tìm: to Hunt (to V cho tương lai, CẤM will!) • Bị bắt: Arrested.',
+            model: '5. Trade Figures Improving\n6. Death Toll Rises to 5 Million\n7. Police to Hunt Killer\n8. Five Arrested in Robbery',
+            note: 'Nắm chắc 4 kỹ thuật: V-ing, V(s/es), to V, V3/ed.',
+            requiredTokens: [] },
+          { id: 'hl_3', label: 'Headlines 9–12', pts: 'Trang 2', isHl: true,
+            vi: '9. Việt Nam và Mỹ tăng cường quan hệ\n10. Đã tìm ra cách chữa trị bệnh AIDS?\n11. Sẽ có thuế đánh vào thuốc lá?\n12. Thế giới cần hành động vì ô nhiễm môi trường',
+            hints: '• Thay "và" bằng dấu phẩy (,) • Giữ dấu hỏi (?) • Dùng dấu hai chấm (:) cho câu 12: Environmental Pollution: World to Act.',
+            model: '9. Vietnam, US Enhance Ties\n10. AIDS Cure Found?\n11. Tax on Tobacco to Be Imposed?\n12. Environmental Pollution: World to Act',
+            note: 'Câu 10–11 giữ nguyên dấu chấm hỏi (?) như câu mẫu trang 1.',
+            requiredTokens: [] },
+          { id: 'ld_1', label: 'News Lead 1', pts: 'Trang 4', isHl: false,
+            vi: 'Hơn 7.700 người dân tại tỉnh Đắk Lắk đã bị cô lập sau khi nước lũ cuốn trôi một cây cầu treo, chính quyền địa phương cho biết hôm thứ Hai.',
+            hints: '• Bị cô lập: were isolated • Cuốn trôi cầu treo: washed away a suspension bridge • 7.700 → 7,700 (dấu phẩy!) • Đắk Lắk → Dak Lak • Nguồn tin đặt cuối câu.',
+            model: 'More than 7,700 residents in Dak Lak Province were isolated after floodwaters washed away a suspension bridge, local authorities said on Monday.',
+            note: 'Lead sự cố: Đưa con số thiệt hại lên đầu, nguồn tin đặt cuối.',
+            requiredTokens: [
+              { label: '7,700', patterns: [/7,700/] },
+              { label: 'Dak Lak', patterns: [/dak lak/i] }
+            ] },
+          { id: 'ld_2', label: 'News Lead 2', pts: 'Trang 4', isHl: false,
+            vi: 'Theo Bộ Tài chính, Nhà nước dự kiến tăng ngân sách dành cho nghiên cứu khoa học và công nghệ lên 505 tỷ đồng (khoảng 50 triệu USD) trong năm tới.',
+            hints: '• Theo Bộ Tài chính: According to the Ministry of Finance • Dự kiến tăng ngân sách lên: plans to increase the budget for ... to ...',
+            model: 'According to the Ministry of Finance, the State plans to increase the budget for scientific and technological research to VND 505 billion (about USD 50 million) next year.',
+            note: 'Đã dùng According to ở đầu thì CẤM viết said ở cuối.',
+            requiredTokens: [
+              { label: '505', patterns: [/505/] },
+              { label: '50 million', patterns: [/50\s*million/i] }
+            ] },
+          { id: 'ld_3', label: 'News Lead 3', pts: 'Trang 4', isHl: false,
+            vi: 'Một nhóm các nhà nghiên cứu y khoa Đài Loan hôm thứ Tư cho biết họ đã tìm ra một loại thuốc chữa trị bệnh AIDS dựa trên y học cổ truyền Trung Quốc.',
+            hints: '• Y học cổ truyền Trung Quốc: traditional Chinese medicine • Lùi thì sau said: had found.',
+            model: 'A group of Taiwanese medical researchers said on Wednesday that they had found a cure for AIDS based on traditional Chinese medicine.',
+            note: 'Lead khoa học: Chủ thể + said on [Day] + that + sự kiện chính.',
+            requiredTokens: [{ label: 'AIDS', patterns: [/\bAIDS\b/i] }] }
+        ]
+      },
+
+      // --- NHÓM 3: ĐỦ 8 UNIT GIÁO TRÌNH VE3-Course2024 ---
+      {
+        id: 'u1', group: 'units', label: 'Unit 1: Khoa học – GD',
+        badge: 'Unit 1 • Science & Education (Trang 7)',
+        title: '50 Triệu USD Dành Cho Nghiên Cứu Khoa Học',
+        blocks: [
+          { id: 'u1_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: '50 triệu USD dành cho nghiên cứu khoa học',
+            hints: '• USD 50 Million for Scientific Research (không dấu chấm cuối).',
+            model: 'USD 50 Million Allocated for Scientific Research',
+            note: 'Ngắn gọn, dùng V3/ed hoặc cụm giới từ for.',
+            requiredTokens: [{ label: '50', patterns: [/50/] }] },
+          { id: 'u1_p1', label: 'Đoạn 1', pts: '2.5 pts', isHl: false,
+            vi: 'Theo Bộ Tài chính, Nhà nước dự kiến sẽ tăng ngân sách cho nghiên cứu khoa học và công nghệ lên 505 tỷ đồng (khoảng 50 triệu USD) vào năm tới.',
+            hints: '• Bộ Tài chính: Ministry of Finance • Tăng lên: increase ... to ... • 505 tỷ đồng: VND 505 billion (CẤM billions!).',
+            model: 'According to the Ministry of Finance, the State plans to increase funding for scientific and technological research to VND 505 billion (about USD 50 million) next year.',
+            note: 'Dùng funding hoặc budget đều chuẩn Notes trang 7.',
+            requiredTokens: [
+              { label: '505 billion', patterns: [/505\s*billion/i] },
+              { label: '50 million', patterns: [/50\s*million/i] }
+            ] },
+          { id: 'u1_p2', label: 'Đoạn 2', pts: '3.5 pts', isHl: false,
+            vi: 'Khoản phân bổ của Nhà nước cho nghiên cứu khoa học năm nay ước tính đạt 410 tỷ đồng, tăng 32% so với năm ngoái. Số tiền này đã được chi cho 31 chương trình nghiên cứu khoa học công nghệ cấp quốc gia cũng như 1.500 chương trình khác ở cấp bộ và cấp tỉnh.',
+            hints: '• Khoản phân bổ của Nhà nước: State allocation for • Ước tính đạt: is estimated at • Tăng 32% so với năm ngoái: up 32% compared to last year • Cấp bộ và cấp tỉnh: at ministerial and provincial levels (nhớ -s ở levels!).',
+            model: 'State allocation for scientific research this year is estimated at VND 410 billion, up 32% compared to last year. This money has been spent on 31 national scientific and technological research programs as well as 1,500 other programs at ministerial and provincial levels.',
+            note: 'Chú ý dấu phẩy hàng nghìn 1,500 (không viết 1.500).',
+            requiredTokens: [
+              { label: '410', patterns: [/410/] },
+              { label: '32%', patterns: [/32\s*%|32\s+percent/i] },
+              { label: '1,500', patterns: [/1,500/] }
+            ] },
+          { id: 'u1_p3', label: 'Đoạn 3', pts: '3.5 pts', isHl: false,
+            vi: 'Nhiều chương trình trong số này đã được thực hiện thành công và ứng dụng vào sản xuất, bao gồm việc lai tạo các giống mới. Tuy nhiên, nhiều chương trình về luận án vẫn chưa được triển khai theo kế hoạch do thiếu kinh phí, và một số chương trình bị chồng chéo.',
+            hints: '• Lai tạo giống mới: creation of new hybrids • Luận án: dissertations • Thiếu kinh phí: a lack of funding • Chồng chéo: overlap.',
+            model: 'Many of these programs have been successfully implemented and applied in production, including the creation of new hybrids. However, many programs on dissertations have not yet been implemented as planned due to a lack of funding, and some of these programs have overlapped.',
+            note: 'Dùng thì Hiện tại hoàn thành cho kết quả tổng kết đến nay.',
+            requiredTokens: [] }
+        ]
+      },
+      {
+        id: 'u2', group: 'units', label: 'Unit 2: Môi trường',
+        badge: 'Unit 2 • Environment & Disasters (Trang 12 & 15)',
+        title: 'Bão Cuốn Trôi Cầu & Đường Hầm Thủy Điện Sập Ở Quảng Nam',
+        blocks: [
+          { id: 'u2_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Bão cuốn trôi cầu, nhà máy thủy điện sập ở Quảng Nam',
+            hints: '• Cuốn trôi: Washes Away • Sập: Collapses (nội động từ chủ động!).',
+            model: 'Storm Washes Away Bridge, Hydroelectric Plant Collapses in Quang Nam',
+            note: 'Collapse là nội động từ, không chia bị động. Headline gốc ghi "nhà máy" (plant); Đoạn 3 mới nói "đường hầm" (tunnel): dịch đúng theo từng câu.',
+            requiredTokens: [] },
+          { id: 'u2_p1', label: 'Đoạn 1', pts: '3.0 pts', isHl: false,
+            vi: 'Khoảng 7.700 người dân tại tỉnh Đắk Lắk đã bị cô lập sau khi lũ cuốn trôi một cây cầu treo được xây dựng vào năm 2005 với kinh phí 5,5 tỷ đồng.',
+            hints: '• Bị cô lập: were isolated • Cầu treo: suspension bridge • Với kinh phí: at a cost of (CẤM with the cost!) • 5,5 tỷ đồng: VND 5.5 billion (dấu chấm thập phân!).',
+            model: 'About 7,700 residents in Dak Lak Province were isolated after floodwaters washed away a suspension bridge built in 2005 at a cost of VND 5.5 billion.',
+            note: 'Rút gọn bị động "built in 2005" và giới từ "at a cost of".',
+            requiredTokens: [
+              { label: '7,700', patterns: [/7,700/] },
+              { label: 'Dak Lak', patterns: [/dak lak/i] },
+              { label: '5.5 billion', patterns: [/5\.5\s*billion/i] }
+            ] },
+          { id: 'u2_p2', label: 'Đoạn 2', pts: '3.0 pts', isHl: false,
+            vi: 'Bão Damrey đổ bộ vào miền Trung Việt Nam ngày 4/11, khiến 106 người thiệt mạng và làm hư hại hàng nghìn ngôi nhà. Chính quyền địa phương đã phải sơ tán hàng trăm hộ dân.',
+            hints: '• Đổ bộ: made landfall in • Khiến ... thiệt mạng và làm hư hại: , killing 106 people and damaging thousands of houses.',
+            model: 'Storm Damrey made landfall in Central Vietnam on November 4, killing 106 people and damaging thousands of houses. Local authorities had to evacuate hundreds of households.',
+            note: 'Nén hệ quả bằng phân từ ", killing ... and damaging ...".',
+            requiredTokens: [
+              { label: '106', patterns: [/106/] },
+              { label: 'November 4', patterns: [/november\s*4|4\s*november|nov\.?\s*4/i] }
+            ] },
+          { id: 'u2_p3', label: 'Đoạn 3', pts: '3.5 pts', isHl: false,
+            vi: 'Ít nhất hai công nhân và 14 người dân địa phương mất tích sau khi một đường hầm thủy điện bị sập ở tỉnh Quảng Nam hôm thứ Ba. Đội cứu hộ đang tìm kiếm tất cả những người mất tích.',
+            hints: '• Mất tích: went missing / are missing • Bị sập: collapsed (CẤM was collapsed!) • Đội cứu hộ: Rescue teams.',
+            model: 'At least two workers and 14 locals went missing after a hydroelectric tunnel collapsed in Quang Nam Province on Tuesday. Rescue teams are searching for all the missing people.',
+            note: 'Bẫy lớn nhất Unit 2: "bị sập" trong tiếng Anh là chủ động "collapsed".',
+            requiredTokens: [{ label: '14', patterns: [/\b14\b/] }] }
+        ]
+      },
+      {
+        id: 'u3', group: 'units', label: 'Unit 3: Pháp luật',
+        badge: 'Unit 3 • Law & Security (Trang 17–18)',
+        title: 'Án Tử Hình Cho Kẻ Buôn Ma Túy & Chính Sách Thuế Thuốc Lá',
+        blocks: [
+          { id: 'u3_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Giữ nguyên án tử hình cho kẻ buôn ma túy',
+            hints: '• Giữ nguyên án tử hình: Death Sentence Upheld for Drug Trafficker.',
+            model: 'Death Sentence Upheld for Drug Trafficker',
+            note: 'Bị động rút gọn V3/ed (Upheld).',
+            requiredTokens: [] },
+          { id: 'u3_p1', label: 'Đoạn 1', pts: '3.0 pts', isHl: false,
+            vi: 'Tòa phúc thẩm tại TP.HCM đã giữ nguyên bản án tử hình đối với Phạm Trung Dũng vì tội tàng trữ và vận chuyển trái phép 4 kg heroin. Dũng bị các quan chức hải quan bắt giữ tại sân bay quốc tế Tân Sơn Nhất với 4 kg heroin được tìm thấy trong hành lý.',
+            hints: '• Tòa phúc thẩm: appeals court • Giữ nguyên án tử hình: upheld the death sentence for • Tàng trữ và vận chuyển trái phép: possessing and trafficking • Được tìm thấy trong hành lý: with 4 kg of heroin found in his luggage (CẤM was found!).',
+            model: 'An appeals court in Ho Chi Minh City upheld the death sentence for Pham Trung Dung for illegally possessing and trafficking 4 kg of heroin. Dung was arrested by customs officials at Tan Son Nhat International Airport with 4 kg of heroin found in his luggage.',
+            note: 'Rút gọn "found" sau giới từ with.',
+            requiredTokens: [{ label: '4 kg', patterns: [/4\s*kg|four\s*kilo/i] }] },
+          { id: 'u3_p2', label: 'Đoạn 2', pts: '3.0 pts', isHl: false,
+            vi: 'Việt Nam có một số luật về ma túy khắt khe nhất thế giới. Việc sản xuất hoặc buôn bán từ 100 gam heroin trở lên có thể bị phạt tử hình tại Việt Nam.',
+            hints: '• Khắt khe nhất: some of the toughest / strictest drug laws • Có thể bị phạt tử hình: is punishable by death (CẤM punished by death!).',
+            model: 'Vietnam has some of the toughest drug laws in the world. Producing or selling 100 grams or more of heroin is punishable by death in Vietnam.',
+            note: 'Mẫu câu pháp lý chuẩn: Producing or selling X is punishable by death.',
+            requiredTokens: [{ label: '100', patterns: [/100/] }] },
+          { id: 'u3_p3', label: 'Đoạn 3', pts: '3.5 pts', isHl: false,
+            vi: 'Một cuộc khảo sát do tổ chức HealthBridge thực hiện cho thấy hút thuốc là gánh nặng tài chính đối với người nghèo do chi phí điều trị cao. Tuy nhiên, các chính sách thuế thuốc lá của Việt Nam đã tỏ ra không có hiệu quả trong việc giảm số người hút thuốc, các chuyên gia cho biết.',
+            hints: '• Do ... thực hiện: conducted by (CẤM was conducted!) • Gánh nặng tài chính đối với người nghèo: a financial burden on the poor • Tỏ ra không hiệu quả trong việc giảm số người hút thuốc: have proved ineffective in reducing the number of smokers.',
+            model: 'A survey conducted by HealthBridge showed that smoking is a financial burden on the poor due to high medical expenses. However, Vietnam\'s tobacco tax policies have proved ineffective in reducing the number of smokers, experts said.',
+            note: 'Nhớ mạo từ "the" trước "number of smokers" và "-s" ở "experts".',
+            requiredTokens: [{ label: 'HealthBridge', patterns: [/healthbridge/i] }] }
+        ]
+      },
+      {
+        id: 'u4', group: 'units', label: 'Unit 4: Y tế',
+        badge: 'Unit 4 • Health Issues (Trang 22–23)',
+        title: 'Phòng Chống Suy Dinh Dưỡng & Tử Vong Do Ung Thư Gan',
+        blocks: [
+          { id: 'u4_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Việt Nam: Tử vong do ung thư gan tăng mạnh',
+            hints: '• Tử vong do ung thư gan: Liver Cancer Deaths • Tăng mạnh: Surge / Rise Sharply.',
+            model: 'Vietnam: Liver Cancer Deaths Rise Sharply',
+            note: 'Đưa địa điểm lên đầu bằng dấu hai chấm (:).',
+            requiredTokens: [] },
+          { id: 'u4_p1', label: 'Đoạn 1', pts: '3.0 pts', isHl: false,
+            vi: 'Tại Việt Nam, trẻ em suy dinh dưỡng chiếm 40%–50%. Tình trạng suy dinh dưỡng kéo dài này là lực cản cho việc phát triển thể chất và trí tuệ của trẻ em Việt Nam. Đã đến lúc cần phải vận động phong trào xã hội để cải thiện tình trạng này.',
+            hints: '• Chiếm: account for • Là lực cản cho: is an obstacle to • Sự phát triển thể chất và trí tuệ: the physical and mental development of • Vận động phong trào xã hội: launch a social movement (Notes trang 22).',
+            model: 'In Vietnam, undernourished children account for 40%–50%. This prolonged malnutrition is an obstacle to the physical and mental development of Vietnamese children. It is time to launch a social movement to improve this condition.',
+            note: 'Dùng "the A of B" thay vì sở hữu cách \'s sai.',
+            requiredTokens: [
+              { label: '40%', patterns: [/40/] },
+              { label: '50%', patterns: [/50/] }
+            ] },
+          { id: 'u4_p2', label: 'Đoạn 2', pts: '3.5 pts', isHl: false,
+            vi: 'Theo Tổ chức Y tế Thế giới (WHO), ung thư gan là một trong năm loại ung thư phổ biến nhất, giết chết khoảng 782.000 người trên toàn thế giới mỗi năm. Việt Nam đứng thứ tư trong số 25 quốc gia có tỷ lệ ung thư gan cao nhất.',
+            hints: '• Giết chết: , killing about 782,000 people worldwide each year • Đứng thứ tư trong số: ranks fourth among • Chú ý: 782,000 (dấu phẩy hàng nghìn!).',
+            model: 'According to the World Health Organization (WHO), liver cancer is one of the five most common cancers, killing about 782,000 people worldwide each year. Vietnam ranks fourth among the 25 countries with the highest liver cancer rates.',
+            note: 'Không dùng Hiện tại hoàn thành với "each year".',
+            requiredTokens: [
+              { label: '782,000', patterns: [/782,000/] },
+              { label: '25', patterns: [/\b25\b/] }
+            ] },
+          { id: 'u4_p3', label: 'Đoạn 3', pts: '3.0 pts', isHl: false,
+            vi: 'Nghiện thuốc lá và lạm dụng rượu bia góp phần làm tăng tỷ lệ tử vong do ung thư gan ở nam giới tại Việt Nam, các chuyên gia y tế cho biết. Tỷ lệ ung thư gan ở nam giới cao gấp ba lần so với nữ giới.',
+            hints: '• Nghiện thuốc lá và lạm dụng rượu bia: Tobacco addiction and alcohol abuse • Góp phần làm tăng: contribute to increasing • Cao gấp ba lần so với: is three times higher than that of women.',
+            model: 'Tobacco addiction and alcohol abuse contribute to increasing the liver cancer death rate among men in Vietnam, health experts said. The liver cancer rate in men is three times higher than that of women.',
+            note: 'Nhớ "that of women" để so sánh đúng đối tượng (the rate).',
+            requiredTokens: [] }
+        ]
+      },
+      {
+        id: 'u5', group: 'units', label: 'Unit 5: Chính trị',
+        badge: 'Unit 5 • Politics & Diplomacy (Trang 27–30)',
+        title: 'Thủ Tướng Tham Dự Hội Nghị Thượng Đỉnh Mê Kông – Nhật Bản',
+        blocks: [
+          { id: 'u5_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Thủ tướng Việt Nam tham dự Hội nghị Thượng đỉnh Mê Kông – Nhật Bản',
+            hints: '• Tham dự: Attends • Hội nghị Thượng đỉnh: Summit.',
+            model: 'Vietnamese PM Attends Mekong-Japan Summit',
+            note: 'Dùng hiện tại đơn Attends.',
+            requiredTokens: [] },
+          { id: 'u5_p1', label: 'Đoạn 1', pts: '3.0 pts', isHl: false,
+            vi: 'Nhận lời mời của Thủ tướng Nhật Bản, Thủ tướng Việt Nam đã dẫn đầu đoàn đại biểu cấp cao tham dự Hội nghị Thượng đỉnh Mê Kông – Nhật Bản nhằm tăng cường quan hệ đối tác chiến lược và mở rộng hợp tác song phương.',
+            hints: '• Nhận lời mời của: At the invitation of • Dẫn đầu đoàn đại biểu cấp cao: led a high-level delegation to attend • Quan hệ đối tác chiến lược: strategic partnership.',
+            model: 'At the invitation of the Japanese Prime Minister, the Vietnamese Prime Minister led a high-level delegation to attend the Mekong-Japan Summit to strengthen the strategic partnership and expand bilateral cooperation.',
+            note: 'Khung Lead ngoại giao chuẩn 100%.',
+            requiredTokens: [] },
+          { id: 'u5_p2', label: 'Đoạn 2', pts: '3.0 pts', isHl: false,
+            vi: 'Tại cuộc hội đàm, hai nhà lãnh đạo nhất trí nâng cấp quan hệ hai nước và đẩy mạnh đàm phán hiệp định thương mại tự do (FTA) nhằm tạo điều kiện thuận lợi cho doanh nghiệp hai bên.',
+            hints: '• Nâng cấp quan hệ: upgrade bilateral ties • Hiệp định thương mại tự do: Free Trade Agreement (FTA) • Tạo điều kiện thuận lợi cho: create favorable conditions for.',
+            model: 'At the talks, the two leaders agreed to upgrade bilateral ties and accelerate negotiations on a Free Trade Agreement (FTA) to create favorable conditions for businesses from both sides.',
+            note: 'Collocation tủ Unit 5: create favorable conditions for...',
+            requiredTokens: [] },
+          { id: 'u5_p3', label: 'Đoạn 3', pts: '3.5 pts', isHl: false,
+            vi: 'Thủ tướng khẳng định Việt Nam cam kết duy trì ổn định chính trị – xã hội và cải thiện môi trường đầu tư, góp phần thúc đẩy phát triển kinh tế khu vực.',
+            hints: '• Cam kết: is committed to V-ing / pledged to V • Ổn định chính trị – xã hội: socio-political stability • Môi trường đầu tư: investment environment.',
+            model: 'The Prime Minister affirmed that Vietnam is committed to maintaining socio-political stability and improving the investment environment, contributing to regional economic development.',
+            note: 'Song song sau "committed to": maintaining ... and improving ...',
+            requiredTokens: [] }
+        ]
+      },
+      {
+        id: 'u6', group: 'units', label: 'Unit 6: Kinh tế',
+        badge: 'Unit 6 • Economy, Finance & Commerce (Trang 31–34)',
+        title: 'Kinh Tế TP.HCM Tăng Trưởng & Xăng Dầu Đe Dọa Lạm Phát',
+        blocks: [
+          { id: 'u6_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Giá xăng dầu tăng đe dọa lạm phát ở Việt Nam',
+            hints: '• Giá xăng dầu tăng: Rising Fuel Prices • Đe dọa lạm phát: Threaten Inflation.',
+            model: 'Rising Fuel Prices Threaten Inflation in Vietnam',
+            note: 'Cấm dùng "Economics" cho nền kinh tế (dùng Economy).',
+            requiredTokens: [] },
+          { id: 'u6_p1', label: 'Đoạn 1', pts: '3.0 pts', isHl: false,
+            vi: 'Theo số liệu của Sở Thống kê TP.HCM, sản xuất công nghiệp của thành phố trong 9 tháng đầu năm đạt tổng giá trị 40.000 tỷ đồng, hoàn thành 74% kế hoạch năm và tăng 15% so với cùng kỳ năm ngoái.',
+            hints: '• Sở Thống kê: Statistics Office • Đạt tổng giá trị: reached a total value of • 40.000 tỷ đồng: VND 40 trillion • Hoàn thành 74% kế hoạch năm: fulfilling 74% of the annual plan • So với cùng kỳ năm ngoái: year-on-year.',
+            model: 'According to figures from the HCMC Statistics Office, the city\'s industrial production in the first nine months reached a total value of VND 40 trillion, fulfilling 74% of the annual plan and increasing by 15% year-on-year.',
+            note: 'Nén 2 vế số liệu cực mượt bằng ", fulfilling ... and increasing by ...".',
+            requiredTokens: [
+              { label: '40 trillion / 40,000 billion', patterns: [/40\s*trillion|40,000\s*billion/i] },
+              { label: '74%', patterns: [/74\s*%|74\s+percent/i] },
+              { label: '15%', patterns: [/15\s*%|15\s+percent/i] }
+            ] },
+          { id: 'u6_p2', label: 'Đoạn 2', pts: '3.0 pts', isHl: false,
+            vi: 'Các đợt tăng giá nhiên liệu liên tiếp đã buộc các doanh nghiệp vận tải phải tăng giá cước, nếu không họ sẽ bị thua lỗ nặng.',
+            hints: '• Các đợt tăng giá nhiên liệu liên tiếp: Consecutive fuel price hikes • Tăng giá cước: raise transport fares • Bị thua lỗ: suffer heavy losses (CẤM be lost!).',
+            model: 'Consecutive fuel price hikes have forced transport enterprises to raise fares; otherwise, they will suffer heavy losses.',
+            note: 'Bẫy Error Bank: Thua lỗ tài chính là "suffer losses", CẤM "be lost".',
+            requiredTokens: [] },
+          { id: 'u6_p3', label: 'Đoạn 3', pts: '3.5 pts', isHl: false,
+            vi: 'Trong khi đó, tỉnh Đồng Nai đã thu hồi giấy phép đầu tư của một số dự án đầu tư trực tiếp nước ngoài (FDI) cố ý trì hoãn triển khai trong nhiều năm.',
+            hints: '• Thu hồi giấy phép đầu tư: revoke investment licenses • Cố ý trì hoãn triển khai: deliberately delay implementation.',
+            model: 'Meanwhile, Dong Nai Province has revoked the investment licenses of several foreign direct investment (FDI) projects that deliberately delayed implementation for many years.',
+            note: 'Từ vựng đinh Unit 6: revoke investment licenses.',
+            requiredTokens: [{ label: 'Dong Nai', patterns: [/dong nai/i] }] }
+        ]
+      },
+      {
+        id: 'u7', group: 'units', label: 'Unit 7: Xã hội',
+        badge: 'Unit 7 • Social Issues (Trang 38–40)',
+        title: 'Xóa Đói Giảm Nghèo & Trẻ Khuyết Tật Tiếp Cận Giáo Dục',
+        blocks: [
+          { id: 'u7_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Trẻ khuyết tật gặp khó khăn trong tiếp cận giáo dục',
+            hints: '• Trẻ khuyết tật: Disabled Children • Tiếp cận giáo dục: Access to Education.',
+            model: 'Disabled Children Face Obstacles in Accessing Education',
+            note: 'Hoặc: Children With Disabilities Struggle to Access Education.',
+            requiredTokens: [] },
+          { id: 'u7_p1', label: 'Đoạn 1', pts: '3.0 pts', isHl: false,
+            vi: 'Tại Việt Nam, nhờ thực hiện các chính sách xóa đói giảm nghèo, tỷ lệ hộ nghèo đã giảm nhanh từ 30% xuống còn 15%. Nguyên nhân chính của thành công này là việc huy động nhiều nguồn vốn cho các dự án khuyến nông, khuyến lâm và khuyến ngư.',
+            hints: '• Tỷ lệ hộ nghèo: the rate of poor households • Huy động vốn: capital mobilization • Khuyến nông, lâm, ngư: agriculture, forestry, and fishery promotion projects.',
+            model: 'In Vietnam, thanks to the implementation of poverty reduction policies, the rate of poor households has dropped rapidly from 30% to 15%. The main reason for this success is capital mobilization for agriculture, forestry, and fishery promotion projects.',
+            note: 'Nhớ mạo từ "the" trước "rate of poor households".',
+            requiredTokens: [
+              { label: '30%', patterns: [/30\s*%|30\s+percent/i] },
+              { label: '15%', patterns: [/15\s*%|15\s+percent/i] }
+            ] },
+          { id: 'u7_p2', label: 'Đoạn 2', pts: '3.0 pts', isHl: false,
+            vi: 'Tuy nhiên, nhiều hộ nghèo không còn đất sản xuất để vượt qua ngưỡng nghèo. Bên cạnh đó, người khuyết tật vẫn gặp nhiều trở ngại trong việc tiếp cận giáo dục và đào tạo nghề.',
+            hints: '• Đất sản xuất: productive / arable land • Vượt qua ngưỡng nghèo: rise above the poverty line • Đào tạo nghề: vocational training.',
+            model: 'However, many poor households no longer have productive land to rise above the poverty line. In addition, people with disabilities still face numerous obstacles in accessing education and vocational training.',
+            note: 'Cụm đinh Unit 7: rise above the poverty line.',
+            requiredTokens: [] },
+          { id: 'u7_p3', label: 'Đoạn 3', pts: '3.5 pts', isHl: false,
+            vi: 'Một dự án do Cơ quan Hợp tác Quốc tế Hàn Quốc (KOICA) tài trợ đã được triển khai nhằm nâng cấp cơ sở vật chất trường học, giúp trẻ khuyết tật hòa nhập vào môi trường giáo dục chung.',
+            hints: '• Do KOICA tài trợ: funded by the Korea International Cooperation Agency (KOICA) • Hòa nhập vào môi trường giáo dục chung: integrate into the mainstream educational environment (CẤM integrate with!).',
+            model: 'A project funded by the Korea International Cooperation Agency (KOICA) was implemented to upgrade school facilities, helping children with disabilities integrate into the mainstream educational environment.',
+            note: 'Rút gọn "funded by..." và giới từ chuẩn "integrate into".',
+            requiredTokens: [] }
+        ]
+      },
+      {
+        id: 'u8', group: 'units', label: 'Unit 8: Thể thao',
+        badge: 'Unit 8 • Sports (Trang 42 & 45)',
+        title: 'Khu Phức Hợp Thể Thao SEA Games & Cầu Thủ Nữ Bị Phạt Vì Ẩu Đả',
+        blocks: [
+          { id: 'u8_h', label: 'Headline', pts: '0.5 pt', isHl: true,
+            vi: 'Sáu cầu thủ nữ bị phạt cấm thi đấu vì ẩu đả',
+            hints: '• Bị phạt cấm thi đấu: Banned • Vì ẩu đả: Over Brawl / for Fighting.',
+            model: 'Six Female Footballers Banned Over Brawl',
+            note: 'Bị động rút gọn V3/ed (Banned).',
+            requiredTokens: [] },
+          { id: 'u8_p1', label: 'Đoạn 1', pts: '3.0 pts', isHl: false,
+            vi: 'Sân vận động Hàng Đẫy Hà Nội dự kiến sẽ được nâng cấp thành một khu phức hợp thể thao hiện đại có sức chứa 20.000 khán giả để phục vụ SEA Games. Đây là lần thứ hai Việt Nam đăng cai đại hội thể thao khu vực này.',
+            hints: '• Dự kiến được nâng cấp: is scheduled / planned to be upgraded into • Có sức chứa: with a capacity of • Lần thứ hai đăng cai: the second time Vietnam has hosted (Hiện tại hoàn thành!).',
+            model: 'Hanoi\'s Hang Day Stadium is scheduled to be upgraded into a modern sports complex with a capacity of 20,000 spectators to serve the SEA Games. This is the second time Vietnam has hosted the regional sporting event.',
+            note: 'Bẫy Unit 8: Sau "the second time" bắt buộc dùng Hiện tại hoàn thành (has hosted).',
+            requiredTokens: [{ label: '20,000', patterns: [/20,000/] }] },
+          { id: 'u8_p2', label: 'Đoạn 2', pts: '3.5 pts', isHl: false,
+            vi: 'Trong một diễn biến khác, Liên đoàn Bóng đá Việt Nam (VFF) hôm Chủ nhật đã thông báo án phạt cấm thi đấu dành cho sáu cầu thủ nữ tham gia ẩu đả sau trận bán kết gần đây tại TP.HCM.',
+            hints: '• Liên đoàn Bóng đá VN: Vietnam Football Federation (VFF) • Án phạt cấm thi đấu: a competition ban on • Tham gia ẩu đả: who got into a brawl.',
+            model: 'In another development, the Vietnam Football Federation (VFF) on Sunday announced a competition ban on six female players who got into a brawl after a recent semifinal match in Ho Chi Minh City.',
+            note: 'Cụm thể thao chuẩn: announce a competition ban on sb.',
+            requiredTokens: [] },
+          { id: 'u8_p3', label: 'Đoạn 3', pts: '3.0 pts', isHl: false,
+            vi: 'Theo VFF, các cầu thủ này sẽ bị cấm thi đấu trong năm tháng và phải nộp phạt 10 triệu đồng mỗi người.',
+            hints: '• Bị cấm thi đấu 5 tháng: will be banned for five months • Nộp phạt 10 triệu đồng mỗi người: pay a fine of VND 10 million each.',
+            model: 'According to the VFF, the players will be banned for five months and must pay a fine of VND 10 million each.',
+            note: 'Phân biệt: ban/suspend (cấm thi đấu) vs. pay a fine (nộp phạt tiền).',
+            requiredTokens: [{ label: '10 million', patterns: [/10\s*million/i] }] }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       DATA 2: 123 VOCABULARY & COLLOCATIONS
+       (All original IDs v1..g11 preserved + g12..g22 completing 14 Ministries
+        & 3 Ministerial-level Agencies per Circular 05/2026/TT-BNG)
+       ===================================================================== */
+    const VOCAB_CATEGORIES = [
+      'Tất cả', 'Đề cô gửi', 'Unit 1: KH-GD', 'Unit 2: Môi trường', 'Unit 3: Pháp luật',
+      'Unit 4: Y tế', 'Unit 5: Chính trị', 'Unit 6: Kinh tế', 'Unit 7: Xã hội', 'Unit 8: Thể thao', 'Cơ quan & 14 Bộ (2026)'
+    ];
+
+    const VOCAB_LIST = [
+      // Đề cô gửi (18)
+      { id:'v1', cat:'Đề cô gửi', vi:'chuyển đổi xanh', en:'green transition', pos:'np', note:'accelerate green transition | Fallback: shift to green production' },
+      { id:'v2', cat:'Đề cô gửi', vi:'siết chặt tiêu chuẩn môi trường', en:'stringent environmental standards', pos:'np', note:'amid increasingly stringent environmental standards' },
+      { id:'v3', cat:'Đề cô gửi', vi:'công nghệ sạch / sản xuất bền vững', en:'clean technology / sustainable production', pos:'np', note:'proactively invest in clean technology' },
+      { id:'v4', cat:'Đề cô gửi', vi:'giảm phát thải khí nhà kính', en:'greenhouse gas emission reduction', pos:'np', note:'Fallback: cut harmful gas emissions' },
+      { id:'v5', cat:'Đề cô gửi', vi:'năng lượng tái tạo', en:'renewable energy', pos:'n, U', note:'use renewable energy in production' },
+      { id:'v6', cat:'Đề cô gửi', vi:'yêu cầu bắt buộc', en:'mandatory requirement', pos:'np', note:'is no longer an option but has become a mandatory requirement' },
+      { id:'v7', cat:'Đề cô gửi', vi:'chuỗi cung ứng toàn cầu', en:'global supply chain', pos:'np', note:'participate more deeply in the global supply chain' },
+      { id:'v8', cat:'Đề cô gửi', vi:'gói tín dụng ưu đãi', en:'preferential credit packages', pos:'np', note:'roll out preferential credit packages | Fallback: low-interest loans' },
+      { id:'v9', cat:'Đề cô gửi', vi:'chuyển giao công nghệ', en:'technology transfer', pos:'n, U', note:'provide technology transfer consultancy' },
+      { id:'v10', cat:'Đề cô gửi', vi:'già hóa dân số nhanh', en:'rapid population aging', pos:'np', note:'entering a period of rapid population aging' },
+      { id:'v11', cat:'Đề cô gửi', vi:'an sinh xã hội / y tế cơ sở', en:'social security / grassroots healthcare', pos:'np', note:'pose major challenges to grassroots healthcare services' },
+      { id:'v12', cat:'Đề cô gửi', vi:'bệnh mạn tính (tăng huyết áp, đái tháo đường)', en:'chronic disease (hypertension, diabetes)', pos:'np', note:'suffer from at least one chronic disease' },
+      { id:'v13', cat:'Đề cô gửi', vi:'mô hình bác sĩ gia đình', en:'family doctor model', pos:'np', note:'expand the family doctor model' },
+      { id:'v14', cat:'Đề cô gửi', vi:'khám sức khỏe định kỳ / hồ sơ điện tử', en:'periodic health check-ups / electronic health records', pos:'np', note:'establish electronic health records for residents' },
+      { id:'v15', cat:'Đề cô gửi', vi:'câu lạc bộ dưỡng sinh / phục hồi chức năng', en:'wellness clubs / home-based rehabilitation', pos:'np', note:'support home-based rehabilitation' },
+      { id:'v16', cat:'Đề cô gửi', vi:'Đối tác Chiến lược Toàn diện', en:'Comprehensive Strategic Partnership', pos:'np', note:'upgrade ties to a Comprehensive Strategic Partnership' },
+      { id:'v17', cat:'Đề cô gửi', vi:'hợp tác thực chất / củng cố lòng tin chính trị', en:'substantive cooperation / strengthen political trust', pos:'np/vp', note:'Fallback: practical cooperation' },
+      { id:'v18', cat:'Đề cô gửi', vi:'kinh tế số / giao lưu nhân dân', en:'digital economy / people-to-people exchanges', pos:'np', note:'promote cooperation in digital economy and people-to-people exchanges' },
+
+      // Unit 1: Khoa học – GD (10)
+      { id:'u1v1', cat:'Unit 1: KH-GD', vi:'khoản phân bổ của Nhà nước', en:'state allocation for / funding for', pos:'np', note:'State allocation for scientific research is estimated at...' },
+      { id:'u1v2', cat:'Unit 1: KH-GD', vi:'ở cấp bộ và cấp tỉnh', en:'at ministerial and provincial levels', pos:'prep', note:'Nhớ thêm -s vào levels!' },
+      { id:'u1v3', cat:'Unit 1: KH-GD', vi:'lai tạo các giống mới', en:'creation of new hybrids', pos:'np', note:'applied in production, including the creation of new hybrids' },
+      { id:'u1v4', cat:'Unit 1: KH-GD', vi:'chồng chéo / thiếu kinh phí', en:'overlap / a lack of funding', pos:'v/np', note:'some programs have overlapped due to a lack of funding' },
+      { id:'u1v5', cat:'Unit 1: KH-GD', vi:'y học cổ truyền Trung Quốc', en:'traditional Chinese medicine', pos:'np', note:'based on traditional Chinese medicine' },
+      { id:'u1v6', cat:'Unit 1: KH-GD', vi:'thử nghiệm an toàn / thử nghiệm lâm sàng', en:'safety tests / clinical trials', pos:'np', note:'has not yet undergone safety tests and clinical trials' },
+      { id:'u1v7', cat:'Unit 1: KH-GD', vi:'chiết xuất từ...', en:'extracted from...', pos:'vp', note:'the drug, extracted from guava leaves...' },
+      { id:'u1v8', cat:'Unit 1: KH-GD', vi:'vết tích thời tiền sử / di vật', en:'prehistoric vestiges / relics', pos:'np', note:'Prehistoric Vestiges Unearthed in Vietnam' },
+      { id:'u1v9', cat:'Unit 1: KH-GD', vi:'có niên đại từ thời Đồ đá mới', en:'dating back to the New Stone Age', pos:'vp', note:'Relics dating back to that period were found...' },
+      { id:'u1v10', cat:'Unit 1: KH-GD', vi:'bằng cấp được quốc tế công nhận', en:'internationally recognized degrees', pos:'np', note:'offer internationally recognized degrees' },
+
+      // Unit 2: Môi trường – Thảm họa (10)
+      { id:'u2v1', cat:'Unit 2: Môi trường', vi:'cầu treo / bị cuốn trôi', en:'suspension bridge / be washed away', pos:'np/vp', note:'floodwaters washed away a suspension bridge' },
+      { id:'u2v2', cat:'Unit 2: Môi trường', vi:'bị cô lập / bị ngập lụt', en:'be isolated / be inundated', pos:'vp', note:'7,700 residents were isolated; houses were inundated' },
+      { id:'u2v3', cat:'Unit 2: Môi trường', vi:'với kinh phí (xây dựng)...', en:'at a cost of [VND X billion]', pos:'prep', note:'CẤM dùng "with the cost"!' },
+      { id:'u2v4', cat:'Unit 2: Môi trường', vi:'đổ bộ (bão)', en:'make landfall in...', pos:'vp', note:'Storm Damrey made landfall in Central Vietnam' },
+      { id:'u2v5', cat:'Unit 2: Môi trường', vi:'bị sập (đường hầm / tòa nhà)', en:'collapse (nội động từ!)', pos:'v', note:'CẤM chia bị động was collapsed!' },
+      { id:'u2v6', cat:'Unit 2: Môi trường', vi:'nhà máy thủy điện / lũ quét', en:'hydroelectric plant / flash flood', pos:'np', note:'a hydroelectric tunnel collapsed' },
+      { id:'u2v7', cat:'Unit 2: Môi trường', vi:'chẩn đoán ngộ độc thực phẩm', en:'be diagnosed with food poisoning', pos:'vp', note:'were hospitalized and diagnosed with food poisoning' },
+      { id:'u2v8', cat:'Unit 2: Môi trường', vi:'thay thế nhiên liệu hóa thạch bằng...', en:'replace fossil fuels with...', pos:'vp', note:'CẤM dùng "replace A by B", phải dùng WITH!' },
+      { id:'u2v9', cat:'Unit 2: Môi trường', vi:'giải pháp khả thi / phương tiện công cộng', en:'feasible solutions / public means of transport', pos:'np', note:'restrict private vehicles and boost public transport' },
+      { id:'u2v10', cat:'Unit 2: Môi trường', vi:'chỉ số ô nhiễm không khí / làn khói mù', en:'air pollution index / thick smoke (haze)', pos:'np', note:'smoke không đếm được (CẤM smokes!)' },
+
+      // Unit 3: Pháp luật – An ninh (11)
+      { id:'u3v1', cat:'Unit 3: Pháp luật', vi:'bài trừ buôn lậu và tham nhũng', en:'crack down on smuggling and corruption', pos:'vp', note:'curb smuggling and corruption' },
+      { id:'u3v2', cat:'Unit 3: Pháp luật', vi:'tòa phúc thẩm / giữ nguyên án tử hình', en:'appeals court / uphold the death sentence', pos:'np/vp', note:'upheld the death sentence for sb for V-ing' },
+      { id:'u3v3', cat:'Unit 3: Pháp luật', vi:'từ chối giảm án', en:'refuse to commute a sentence', pos:'vp', note:'refused to commute Mr. Dung\'s sentence' },
+      { id:'u3v4', cat:'Unit 3: Pháp luật', vi:'có thể bị phạt tử hình', en:'be punishable by death', pos:'adj', note:'Trafficking heroin is punishable by death (CẤM punished!)' },
+      { id:'u3v5', cat:'Unit 3: Pháp luật', vi:'quan chức hải quan / lên máy bay', en:'customs officials / board a flight', pos:'np/vp', note:'arrested by customs officials while boarding a flight' },
+      { id:'u3v6', cat:'Unit 3: Pháp luật', vi:'thuế thuốc lá / thuế tiêu thụ đặc biệt', en:'tobacco tax / special consumption tax (SCT)', pos:'np', note:'policies on tobacco tax' },
+      { id:'u3v7', cat:'Unit 3: Pháp luật', vi:'gánh nặng tài chính đối với người nghèo', en:'financial burden on the poor', pos:'np', note:'due to high medical expenses' },
+      { id:'u3v8', cat:'Unit 3: Pháp luật', vi:'tỏ ra không hiệu quả trong việc...', en:'prove ineffective in V-ing', pos:'vp', note:'have proved ineffective in reducing the number of smokers' },
+      { id:'u3v9', cat:'Unit 3: Pháp luật', vi:'cuộc đột kích chống mại dâm / theo dõi', en:'anti-prostitution raid / police surveillance', pos:'np', note:'after months of police surveillance' },
+      { id:'u3v10', cat:'Unit 3: Pháp luật', vi:'nạn nhân buôn người', en:'human trafficking victims', pos:'np', note:'Giữ chữ human để phân biệt với drug trafficking' },
+      { id:'u3v11', cat:'Unit 3: Pháp luật', vi:'trục xuất / điều hành đường dây đánh bạc', en:'deport / operate online gambling sites', pos:'v/vp', note:'deported six South Korean nationals for operating...' },
+
+      // Unit 4: Y tế – Sức khỏe (10)
+      { id:'u4v1', cat:'Unit 4: Y tế', vi:'bệnh xã hội / bệnh truyền nhiễm', en:'social diseases / contagious diseases', pos:'np', note:'the prevention of social diseases' },
+      { id:'u4v2', cat:'Unit 4: Y tế', vi:'trẻ em suy dinh dưỡng / kéo dài', en:'undernourished children / prolonged malnutrition', pos:'np', note:'undernourished children account for 40%–50%' },
+      { id:'u4v3', cat:'Unit 4: Y tế', vi:'lực cản cho việc phát triển...', en:'an obstacle to the development of...', pos:'np', note:'is an obstacle to the physical and mental development' },
+      { id:'u4v4', cat:'Unit 4: Y tế', vi:'vận động phong trào xã hội', en:'launch a social movement', pos:'vp', note:'Notes trang 22: Cấm dùng campaign social movement!' },
+      { id:'u4v5', cat:'Unit 4: Y tế', vi:'tỷ lệ tử vong do ung thư gan', en:'liver cancer death rate', pos:'np', note:'contribute to increasing the liver cancer death rate' },
+      { id:'u4v6', cat:'Unit 4: Y tế', vi:'nghiện thuốc lá và lạm dụng rượu bia', en:'tobacco addiction and alcohol abuse', pos:'np', note:'major causes of liver cancer among men' },
+      { id:'u4v7', cat:'Unit 4: Y tế', vi:'đứng thứ tư trong số 25 quốc gia', en:'rank fourth among 25 countries', pos:'vp', note:'with the highest liver cancer rates' },
+      { id:'u4v8', cat:'Unit 4: Y tế', vi:'sốt xuất huyết / bệnh tay chân miệng', en:'dengue fever / hand-foot-mouth disease', pos:'np', note:'dengue fever has spread rapidly' },
+      { id:'u4v9', cat:'Unit 4: Y tế', vi:'triệu chứng / phát ban / suy hô hấp', en:'symptoms / red rashes / respiratory failure', pos:'np', note:'Those with symptoms such as fever must be isolated' },
+      { id:'u4v10', cat:'Unit 4: Y tế', vi:'áp dụng các biện pháp phòng ngừa', en:'take / adopt preventive measures', pos:'vp', note:'take preventive measures to curb the disease' },
+
+      // Unit 5: Chính trị – Ngoại giao (10)
+      { id:'u5v1', cat:'Unit 5: Chính trị', vi:'chính sách mở cửa / quốc sách cơ bản', en:'opening-up policy / basic State policy', pos:'np', note:'advance its modernization drive' },
+      { id:'u5v2', cat:'Unit 5: Chính trị', vi:'quan hệ song phương / đa phương', en:'bilateral / multilateral ties (relations)', pos:'np', note:'enhance / boost / strengthen bilateral ties' },
+      { id:'u5v3', cat:'Unit 5: Chính trị', vi:'nhận lời mời của...', en:'at the invitation of...', pos:'prep', note:'At the invitation of the Prime Minister of Vietnam...' },
+      { id:'u5v4', cat:'Unit 5: Chính trị', vi:'chuyến thăm chính thức ba ngày', en:'a three-day official visit', pos:'np', note:'Không thêm -s ở day trong tính từ ghép three-day!' },
+      { id:'u5v5', cat:'Unit 5: Chính trị', vi:'hội đàm / hội nghị thượng đỉnh', en:'hold official talks / a summit', pos:'vp/n', note:'at the official talks held in Hanoi' },
+      { id:'u5v6', cat:'Unit 5: Chính trị', vi:'tuyên bố chung / họp báo chung', en:'joint statement / joint press conference', pos:'np', note:'Speaking at a joint press conference...' },
+      { id:'u5v7', cat:'Unit 5: Chính trị', vi:'tạo điều kiện thuận lợi cho...', en:'create favorable conditions for...', pos:'vp', note:'also created favorable conditions for businesses to...' },
+      { id:'u5v8', cat:'Unit 5: Chính trị', vi:'tạo cú hích mạnh mẽ cho...', en:'give a strong boost to...', pos:'vp', note:'given a strong boost to socio-economic development' },
+      { id:'u5v9', cat:'Unit 5: Chính trị', vi:'ổn định chính trị – xã hội', en:'socio-political stability', pos:'np', note:'committed to maintaining socio-political stability' },
+      { id:'u5v10', cat:'Unit 5: Chính trị', vi:'hiệp định thương mại tự do / chủ quyền', en:'Free Trade Agreement (FTA) / sovereignty', pos:'np', note:'sovereignty and territorial integrity' },
+
+      // Unit 6: Kinh tế – Thương mại (11)
+      { id:'u6v1', cat:'Unit 6: Kinh tế', vi:'so với cùng kỳ năm ngoái', en:'year-on-year (YoY) / compared with the same period last year', pos:'adv', note:'increasing by 15% year-on-year' },
+      { id:'u6v2', cat:'Unit 6: Kinh tế', vi:'đạt tổng giá trị...', en:'reach a total value of...', pos:'vp', note:'reached a total value of VND 40 trillion' },
+      { id:'u6v3', cat:'Unit 6: Kinh tế', vi:'hoàn thành X% kế hoạch năm', en:'fulfill [X]% of the annual plan', pos:'vp', note:'fulfilling 74% of the annual plan' },
+      { id:'u6v4', cat:'Unit 6: Kinh tế', vi:'chiếm tỷ lệ X%', en:'account for / make up [X]%', pos:'vp', note:'accounting for 60% of the total' },
+      { id:'u6v5', cat:'Unit 6: Kinh tế', vi:'đầu tư trực tiếp nước ngoài', en:'foreign direct investment (FDI)', pos:'np', note:'total registered capital' },
+      { id:'u6v6', cat:'Unit 6: Kinh tế', vi:'cấp mới / thu hồi giấy phép đầu tư', en:'grant / revoke investment licenses', pos:'vp', note:'revoked the investment licenses of delayed projects' },
+      { id:'u6v7', cat:'Unit 6: Kinh tế', vi:'doanh nghiệp nhà nước', en:'State-owned enterprises (SOEs)', pos:'np', note:'SOEs took the lead in industrial output' },
+      { id:'u6v8', cat:'Unit 6: Kinh tế', vi:'lạm phát / đợt tăng giá nhiên liệu', en:'inflation / fuel price hikes', pos:'np', note:'Consecutive fuel price hikes threaten inflation' },
+      { id:'u6v9', cat:'Unit 6: Kinh tế', vi:'bị thua lỗ nặng', en:'suffer heavy losses', pos:'vp', note:'CẤM dùng bị động "be lost"!' },
+      { id:'u6v10', cat:'Unit 6: Kinh tế', vi:'kim ngạch xuất khẩu / tăng trưởng GDP', en:'export turnover / GDP growth', pos:'np', note:'CẤM dùng "Economics" thay cho "Economy"!' },
+      { id:'u6v11', cat:'Unit 6: Kinh tế', vi:'đầu cơ bất động sản', en:'real estate speculation', pos:'np', note:'curb real estate speculation in HCMC' },
+
+      // Unit 7: Vấn đề xã hội (11)
+      { id:'u7v1', cat:'Unit 7: Xã hội', vi:'tỷ lệ hộ nghèo / vượt ngưỡng nghèo', en:'rate of poor households / rise above the poverty line', pos:'np/vp', note:'the rate of poor households dropped from 30% to 15%' },
+      { id:'u7v2', cat:'Unit 7: Xã hội', vi:'chỉ tiêu xóa đói giảm nghèo', en:'anti-poverty targets / poverty reduction goals', pos:'np', note:'achieve anti-poverty targets' },
+      { id:'u7v3', cat:'Unit 7: Xã hội', vi:'huy động nguồn vốn / đất sản xuất', en:'capital mobilization / productive (arable) land', pos:'np', note:'lack productive land to escape poverty' },
+      { id:'u7v4', cat:'Unit 7: Xã hội', vi:'khuyến nông, khuyến lâm, khuyến ngư', en:'agriculture, forestry and fishery promotion programs', pos:'np', note:'Notes Unit 7 trang 39' },
+      { id:'u7v5', cat:'Unit 7: Xã hội', vi:'rác thải điện tử / bãi chôn lấp', en:'electronic waste (e-waste) / landfills', pos:'np', note:'dumped in regular landfills each year (e-waste không -s!)' },
+      { id:'u7v6', cat:'Unit 7: Xã hội', vi:'biện pháp chế tài cụ thể', en:'specific punitive measures / sanctions', pos:'np', note:'yet to introduce specific punitive measures' },
+      { id:'u7v7', cat:'Unit 7: Xã hội', vi:'chưa tỏ ra mặn mà gì mấy (ẩn dụ)', en:'show little interest in', pos:'vp', note:'UK firms have shown little interest in the plan' },
+      { id:'u7v8', cat:'Unit 7: Xã hội', vi:'người / trẻ khuyết tật', en:'people / children with disabilities', pos:'np', note:'face numerous obstacles in accessing education' },
+      { id:'u7v9', cat:'Unit 7: Xã hội', vi:'hòa nhập vào cộng đồng / giáo dục chung', en:'integrate into society / mainstream educational environment', pos:'vp', note:'CẤM dùng "integrate with"!' },
+      { id:'u7v10', cat:'Unit 7: Xã hội', vi:'đào tạo nghề / trợ giúp pháp lý', en:'vocational training / legal assistance', pos:'np', note:'consultations on job searching' },
+      { id:'u7v11', cat:'Unit 7: Xã hội', vi:'tiền bán vé thu được / quỹ cứu trợ', en:'proceeds from ticket sales / relief fund', pos:'np', note:'Proceeds from ticket sales will go to the relief fund' },
+
+      // Unit 8: Thể thao (10)
+      { id:'u8v1', cat:'Unit 8: Thể thao', vi:'khu phức hợp thể thao / sức chứa', en:'sports complex / with a capacity of', pos:'np', note:'upgraded into a modern sports complex' },
+      { id:'u8v2', cat:'Unit 8: Thể thao', vi:'đăng cai (đại hội thể thao)', en:'host [the SEA Games]', pos:'v', note:'the second time Vietnam has hosted the SEA Games' },
+      { id:'u8v3', cat:'Unit 8: Thể thao', vi:'án phạt cấm thi đấu / treo giò', en:'competition ban / suspend', pos:'np/v', note:'announced a competition ban on six players' },
+      { id:'u8v4', cat:'Unit 8: Thể thao', vi:'tham gia ẩu đả', en:'get into a brawl', pos:'vp', note:'players who got into a brawl after a match' },
+      { id:'u8v5', cat:'Unit 8: Thể thao', vi:'nộp phạt tiền', en:'pay a fine of [VND 10 million] each', pos:'vp', note:'Phân biệt fine (phạt tiền) vs. ban (cấm thi đấu)' },
+      { id:'u8v6', cat:'Unit 8: Thể thao', vi:'trận giao hữu / trận bán kết', en:'friendly match / semifinal match', pos:'np', note:'beat Goldstar 2-1 (halftime 2-0) in a friendly match' },
+      { id:'u8v7', cat:'Unit 8: Thể thao', vi:'trước sự chứng kiến của 50.000 khán giả', en:'watched by 50,000 spectators', pos:'vp', note:'Rút gọn chuẩn báo thể thao Unit 8' },
+      { id:'u8v8', cat:'Unit 8: Thể thao', vi:'ghi hai bàn ở phút 16 và 51', en:'score two goals in the 16th and 51st minutes', pos:'vp', note:'Dùng giới từ IN + số thứ tự (CẤM at minute 16!)' },
+      { id:'u8v9', cat:'Unit 8: Thể thao', vi:'lễ hội đua bò / giành giải nhất', en:'ox-racing festival / win the first prize', pos:'np/vp', note:'Two oxen belonging to (hoặc owned by) farmer...' },
+      { id:'u8v10', cat:'Unit 8: Thể thao', vi:'vận động viên / giải chạy marathon', en:'athletes / marathon race', pos:'np', note:'attract thousands of domestic and foreign athletes' },
+
+      // Cơ quan & Đủ 14 Bộ + 3 Cơ quan ngang Bộ (TT 05/2026/TT-BNG) (22)
+      { id:'g1', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Công Thương', en:'Ministry of Industry and Trade', pos:'n', note:'1/14 Bộ (TT 05/2026/TT-BNG) • Viết tên đầy đủ khi thi' },
+      { id:'g2', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Y tế', en:'Ministry of Health', pos:'n', note:'2/14 Bộ • According to statistics from the Ministry of Health' },
+      { id:'g3', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Tài chính', en:'Ministry of Finance', pos:'n', note:'3/14 Bộ • The Ministry of Finance plans to increase funding' },
+      { id:'g4', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Công an', en:'Ministry of Public Security', pos:'n', note:'4/14 Bộ • CẤM dịch thành Ministry of Police!' },
+      { id:'g5', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Giáo dục và Đào tạo', en:'Ministry of Education and Training', pos:'n', note:'5/14 Bộ • Cấp Sở dùng Department, cấp Bộ dùng Ministry!' },
+      { id:'g6', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Nông nghiệp và Môi trường', en:'Ministry of Agriculture and Environment', pos:'n', note:'6/14 Bộ • Tên Bộ mới sau tinh gọn 2025–2026' },
+      { id:'g7', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Xây dựng', en:'Ministry of Construction', pos:'n', note:'7/14 Bộ • Đã tiếp nhận chức năng Bộ GTVT' },
+      { id:'g8', cat:'Cơ quan & 14 Bộ (2026)', vi:'Tổng cục Thống kê / Sở Thống kê', en:'National Statistics Office (trước 2025: General Statistics Office) / Statistics Office', pos:'n', note:'Dịch sát theo tên cơ quan xuất hiện trong đề 2026' },
+      { id:'g9', cat:'Cơ quan & 14 Bộ (2026)', vi:'Ủy ban Nhân dân (UBND) / Sở...', en:'People\'s Committee / Department of...', pos:'n', note:'HCMC People\'s Committee • Đề 2026 dùng tên Sở mới nào dịch sát theo đề' },
+      { id:'g10', cat:'Cơ quan & 14 Bộ (2026)', vi:'Hiệp hội Doanh nghiệp Xuất khẩu VN', en:'Vietnam Association of Exporting Enterprises', pos:'n', note:'Xuất hiện trực tiếp trong Đề 1 cô gửi' },
+      { id:'g11', cat:'Cơ quan & 14 Bộ (2026)', vi:'Thủ tướng Chính phủ / Các cơ quan hữu quan', en:'Prime Minister / relevant authorities (agencies concerned)', pos:'n', note:'CẤM dịch cơ quan hữu quan thành related organs!' },
+      { id:'g12', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Quốc phòng', en:'Ministry of National Defence', pos:'n', note:'8/14 Bộ (TT 05/2026/TT-BNG)' },
+      { id:'g13', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Ngoại giao', en:'Ministry of Foreign Affairs', pos:'n', note:'9/14 Bộ (TT 05/2026/TT-BNG)' },
+      { id:'g14', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Nội vụ', en:'Ministry of Home Affairs', pos:'n', note:'10/14 Bộ • Đã tiếp nhận chức năng Bộ LĐ-TB&XH' },
+      { id:'g15', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Tư pháp', en:'Ministry of Justice', pos:'n', note:'11/14 Bộ (TT 05/2026/TT-BNG)' },
+      { id:'g16', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Văn hóa, Thể thao và Du lịch', en:'Ministry of Culture, Sports and Tourism', pos:'n', note:'12/14 Bộ (TT 05/2026/TT-BNG)' },
+      { id:'g17', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Khoa học và Công nghệ', en:'Ministry of Science and Technology', pos:'n', note:'13/14 Bộ (TT 05/2026/TT-BNG)' },
+      { id:'g18', cat:'Cơ quan & 14 Bộ (2026)', vi:'Bộ Dân tộc và Tôn giáo', en:'Ministry of Ethnic and Religious Affairs', pos:'n', note:'14/14 Bộ (TT 05/2026/TT-BNG)' },
+      { id:'g19', cat:'Cơ quan & 14 Bộ (2026)', vi:'Ngân hàng Nhà nước Việt Nam', en:'The State Bank of Viet Nam', pos:'n', note:'1/3 Cơ quan ngang Bộ (TT 05/2026/TT-BNG)' },
+      { id:'g20', cat:'Cơ quan & 14 Bộ (2026)', vi:'Thanh tra Chính phủ', en:'Government Inspectorate', pos:'n', note:'2/3 Cơ quan ngang Bộ (TT 05/2026/TT-BNG)' },
+      { id:'g21', cat:'Cơ quan & 14 Bộ (2026)', vi:'Văn phòng Chính phủ', en:'Office of the Government', pos:'n', note:'3/3 Cơ quan ngang Bộ (TT 05/2026/TT-BNG)' },
+      { id:'g22', cat:'Cơ quan & 14 Bộ (2026)', vi:'Động từ dẫn nguồn & Xấp xỉ báo chí', en:'said, noted, stressed, warned / nearly, over, around', pos:'v/adv', note:'Đặt nguồn cuối câu (..., Mr. A said) — Cấm ghép According to!' }
+    ];
+
+    /* =====================================================================
+       DATA 3: 18 HIGH-FREQUENCY PATTERNS & 10-ERROR CHECKLIST
+       ===================================================================== */
+    const PATTERNS_18 = [
+      { tag:'Trích dẫn nguồn tin', cls:'badge-sky', vi:'Theo [Nguồn], ...', en:'According to [Source], S + V... (CẤM thêm said!)' },
+      { tag:'Trích dẫn nguồn tin', cls:'badge-sky', vi:'..., [Nguồn] cho biết hôm [Thứ].', en:'S + V..., [Source] said/reported on [Day].' },
+      { tag:'Trích dẫn nguồn tin', cls:'badge-sky', vi:'Phát biểu tại [Sự kiện], [A] nhấn mạnh rằng...', en:'Speaking at [Event], [A] emphasized/affirmed that...' },
+      { tag:'Số liệu & Tỷ lệ', cls:'badge-teal', vi:'[A] chiếm tỷ lệ [X]% (trong tổng số...)', en:'[A] accounts for / makes up [X]% (of...)' },
+      { tag:'Số liệu & Tỷ lệ', cls:'badge-teal', vi:'Ước tính đạt [X], tăng [Y]% so với năm ngoái', en:'is estimated at [X], up [Y]% year-on-year' },
+      { tag:'Số liệu & Tỷ lệ', cls:'badge-teal', vi:'[A] đứng thứ [X] trong số [Y] quốc gia về...', en:'[A] ranks [fourth] among [Y] countries in...' },
+      { tag:'Số liệu & Tỷ lệ', cls:'badge-teal', vi:'[A] cao gấp [X] lần so với [B]', en:'[A] is [three] times higher than that of [B]' },
+      { tag:'Nguyên nhân – Hệ quả', cls:'badge-amber', vi:'[A] gây ra..., buộc chính quyền phải [V]', en:'[A] has pushed/caused..., forcing authorities to [V]' },
+      { tag:'Nguyên nhân – Hệ quả', cls:'badge-amber', vi:'[A] là lực cản cho việc [N] của [B]', en:'[A] is an obstacle to the [N] of [B]' },
+      { tag:'Nguyên nhân – Hệ quả', cls:'badge-amber', vi:'[A] đặt ra thách thức lớn đối với [B]', en:'[A] poses major challenges to [B]' },
+      { tag:'Nguyên nhân – Hệ quả', cls:'badge-amber', vi:'[A] góp phần giúp [B] [V]...', en:'..., contributing to / helping [B] [V]...' },
+      { tag:'Bị động & Pháp luật', cls:'badge-rose', vi:'Bắt giữ / Trục xuất [Ai] vì tội [V-ing]', en:'arrest / deport [Sb] for [V-ing]' },
+      { tag:'Bị động & Pháp luật', cls:'badge-rose', vi:'[Hành vi] có thể bị phạt tử hình tại VN', en:'[V-ing] is punishable by death in Vietnam' },
+      { tag:'Bị động & Pháp luật', cls:'badge-rose', vi:'Cuộc khảo sát / Hội đàm được tổ chức tại...', en:'A survey conducted by... / Talks held in... (Rút gọn V3!)' },
+      { tag:'Ngoại giao & Cam kết', cls:'badge-purple', vi:'Nhận lời mời của [A], [B] bắt đầu chuyến thăm...', en:'At the invitation of [A], [B] began an official visit...' },
+      { tag:'Ngoại giao & Cam kết', cls:'badge-purple', vi:'[A] không còn là X mà đã trở thành Y', en:'[A] is no longer X but has become Y' },
+      { tag:'Liệt kê song song', cls:'badge-teal', vi:'...đồng thời tăng cường A, B và C', en:'...while strengthening [N1], [N2], and [N3]' },
+      { tag:'Liệt kê song song', cls:'badge-teal', vi:'...đang mở rộng A, tổ chức B và lập C', en:'...is expanding [A], organizing [B], and establishing [C]' }
+    ];
+
+    const AUDIT_ERRORS = [
+      { id:'e1', title:'1. Headline sạch 3 lệnh cấm', desc:'Đã bỏ a/an/the, bỏ is/are/was/were/has/have/will và KHÔNG có dấu chấm (.) cuối tiêu đề chưa?' },
+      { id:'e2', title:'2. Không ghép "According to... said"', desc:'Đầu câu có According to X thì cuối câu tuyệt đối KHÔNG viết thêm X said/reported.' },
+      { id:'e3', title:'3. Không dính lỗi "Hai động từ chính" (Double Main Verbs)', desc:'Mỗi câu đơn chỉ có 1 V chia thì. Động từ phụ rút gọn V3/ed (held, conducted, funded, found).' },
+      { id:'e4', title:'4. Khóa chuẩn song song (Parallelism) & Comma Splice', desc:'Chuỗi liệt kê A, B, and C ở Đoạn 3–4 đã đồng nhất V-ing/Noun chưa? Cấm nối 2 câu S+V chỉ bằng dấu phẩy.' },
+      { id:'e5', title:'5. Nội động từ KHÔNG chia bị động & Thì each year', desc:'collapse, occur, happen, die, take place, rise, fall chia chủ động; each year chia Hiện tại đơn.' },
+      { id:'e6', title:'6. Số liệu & Dấu thập phân chuẩn Anh–Mỹ', desc:'6,6% → 6.6%; 782.000 → 782,000; 16 million (KHÔNG -s khi có số đứng trước; hundreds of millions of thì có -s).' },
+      { id:'e7', title:'7. Mạo từ "the" trước N1 of N2 & rate/number', desc:'the development of..., the number of..., the rate of..., the global supply chain.' },
+      { id:'e8', title:'8. Số nhiều (-s) & Danh từ không đếm được', desc:'experts, students, partners, cases, levels có -s; equipment, progress, e-waste, inflation KHÔNG -s.' },
+      { id:'e9', title:'9. Giới từ & Từ loại dễ nhầm', desc:'integrate into (cấm with), impact on, obstacle to, replace A with B, suffer losses (cấm be lost), punishable by death.' },
+      { id:'e10', title:'10. Chính tả tên riêng, tên Bộ & Dấu chấm cuối đoạn', desc:'Kiểm tra Dak Lak, Ho Chi Minh City, Australia, Ministry of Public Security và dấu chấm cuối mỗi đoạn.' }
+    ];
+
+    /* =====================================================================
+       DATA 4: 4-DAY ACTION PLAN & 7-TAB OPEN-BOOK CHECKLIST
+       ===================================================================== */
+    const ACTION_PLAN = [
+      { day:'Ngày 1 — 14/12 (Thứ Hai)', sessions:[
+        { id:'p1_1', time:'Sáng (2.5h • VE3)', do:'Dịch trọn Đề 1 (Chuyển đổi xanh) bấm giờ 90p + quét lỗi Error Bank v2 & đối chiếu đáp án.', out:'Bản dịch chuẩn Đề 1 + thuộc từ vựng Kinh tế–Môi trường.' },
+        { id:'p1_2', time:'Chiều (2h • MT & PT)', do:'Đọc lướt đề cương/slide, làm nháp 1 đề trắc nghiệm Môi trường & Phát triển.', out:'Danh sách chương hay nhầm + số câu sai đợt 1.' },
+        { id:'p1_3', time:'Tối (1.5h • VE3)', do:'Ôn Flashcard (lọc Chưa thuộc) Đề 1 + tổng hợp Notes Unit 1–4 & 8 cho Thẻ Vàng.', out:'Bản nháp Thẻ Vàng (Unit 1–4 & 8).' }
+      ]},
+      { day:'Ngày 2 — 15/12 (Thứ Ba)', sessions:[
+        { id:'p2_1', time:'Sáng (2.5h • VE3)', do:'Dịch trọn Đề 2 (Người cao tuổi) trong 90p + rà kỹ số liệu & song song Đoạn 3–4.', out:'Bản dịch chuẩn Đề 2 + thuộc từ vựng Y tế–Xã hội.' },
+        { id:'p2_2', time:'Chiều (2h • MT & PT)', do:'Làm trắc nghiệm các chương giữa, ghi chú mốc năm, công ước dễ nhầm.', out:'1 trang A4 "từ khóa đánh lừa" trắc nghiệm.' },
+        { id:'p2_3', time:'Tối (1.5h • VE3)', do:'Luyện trọn Nhóm 2 (12 Headlines + 3 Leads) + đọc lại Unit 1–4 trên web.', out:'Phản xạ viết Headline 3p, Lead 10p.' }
+      ]},
+      { day:'Ngày 3 — 16/12 (Thứ Tư)', sessions:[
+        { id:'p3_1', time:'Sáng (2.5h • VE3)', do:'Dịch trọn Đề 3 (VN – Australia) trong 90p + đối chiếu bảng 14 Bộ & 3 Cơ quan ngang Bộ.', out:'Bản dịch chuẩn Đề 3 + thuộc từ vựng Ngoại giao.' },
+        { id:'p3_2', time:'Chiều (2h • MT & PT)', do:'Bấm giờ làm 1–2 đề trắc nghiệm tổng hợp full chương; khoanh vùng câu sai.', out:'Bộ câu hỏi sai cần học thuộc đáp án.' },
+        { id:'p3_3', time:'Tối (1.5h • VE3)', do:'Đi in đầy đủ bộ 7 thẻ màu Open-Book, dán sticky tabs gọn gàng.', out:'Xấp tài liệu giấy hoàn chỉnh sẵn sàng vào phòng thi.' }
+      ]},
+      { day:'Ngày 4 — 17/12 (Thứ Năm)', sessions:[
+        { id:'p4_1', time:'Sáng (2.5h • VE3)', do:'Thi thử giả lập 90p (chọn 1–2 Unit yếu nhất), CHỈ dùng tài liệu giấy + từ điển giấy.', out:'Kiểm chứng tốc độ lật giấy thực tế & soát 10 lỗi.' },
+        { id:'p4_2', time:'Chiều (2h • MT & PT)', do:'Tổng ôn toàn bộ câu trắc nghiệm đã làm sai + đọc lại tờ "từ khóa đánh lừa".', out:'Nắm chắc 85%+ ngân hàng câu hỏi trắc nghiệm.' },
+        { id:'p4_3', time:'Tối (1.5h • VE3)', do:'Đọc nhẹ Tab Công thức & 10 Lỗi, xếp sẵn cặp (hồ sơ giấy, giáo trình, 2 từ điển giấy). Ngủ trước 23:00.', out:'Tinh thần tỉnh táo 100% cho 2 ca thi 18/12.' }
+      ]}
+    ];
+
+    const PAPER_TABS = [
+      { id:'pt1', title:'🔴 Thẻ Đỏ — Tờ 1 (Bảng điều khiển)', desc:'Mặt trước: Công thức Headline, Lead, Nguồn tin/Xấp xỉ, Số liệu, 18 Patterns. Mặt sau: Kịch bản 90p + 10 Lỗi cá nhân.' },
+      { id:'pt2', title:'🟡 Thẻ Vàng — Unit 1, 2, 3, 4 & Unit 8', desc:'2 mặt A4 gom bảng từ vựng Việt → Anh mục Notes của 4 Unit đầu + nửa mặt Unit 8 (Thể thao).' },
+      { id:'pt3', title:'🔵 Thẻ Xanh Dương — Unit 5 + 14 Bộ (2026)', desc:'Từ vựng Chính trị–Ngoại giao + Bảng 14 Bộ & 3 cơ quan ngang Bộ chuẩn Thông tư 05/2026/TT-BNG.' },
+      { id:'pt4', title:'🟢 Thẻ Xanh Lá — Unit 6 (Kinh tế)', desc:'Từ vựng Kinh tế, Tài chính, Thương mại + Quy đổi đơn vị số liệu & giới từ tăng/giảm.' },
+      { id:'pt5', title:'🟠 Thẻ Cam — Unit 7 (Vấn đề xã hội)', desc:'Từ vựng Xóa đói giảm nghèo, Rác điện tử, Người khuyết tật, An sinh + Cách xử lý ẩn dụ.' },
+      { id:'pt6', title:'🟣 Thẻ Tím — 3 Đề cô gửi (LUYỆN DỊCH.docx)', desc:'Mặt trước: Từ vựng Chuyển đổi xanh, Người cao tuổi, VN–Australia. Mặt sau: Khung ráp câu dài.' },
+      { id:'pt7', title:'⚪ Thẻ Trắng — Câu mẫu & Cơ quan rút gọn', desc:'Bản dịch chuẩn các câu mẫu đinh + 25–30 tên cơ quan/chức vụ hay ra báo nhất + 2 Từ điển giấy.' }
+    ];
+
+    /* =====================================================================
+       SAFE STORAGE, HTML ESCAPING & STATE (100% BACKWARDS-COMPATIBLE KEYS)
+       ===================================================================== */
+    const LS = {
+      dark: 've3_v2_dark', tab: 've3_v2_tab', grp: 've3_v2_grp', art: 've3_v2_art',
+      drafts: 've3_v2_drafts', mastered: 've3_v2_mastered', audit: 've3_v2_audit',
+      plan: 've3_v2_plan', paper: 've3_v2_paper', score: 've3_v3_score',
+      grade: 've3_v3_grade', err: 've3_v3_err', days: 've3_v3_days', timer: 've3_v3_timer', undo: 've3_v3_undo'
+    };
+
+    function storageGet(key, fallback) {
+      try {
+        const value = window.localStorage.getItem(key);
+        return value === null ? fallback : value;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function storageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, String(value));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function readStoredObject(key) {
+      const raw = storageGet(key, null);
+      if (!raw) return {};
+      try {
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const VALID_TABS = ['practice', 'vocab', 'formulas', 'plan', 'score'];
+    const VALID_GROUPS = ['teacher', 'hl', 'units'];
+    const storedTab = storageGet(LS.tab, 'practice');
+    const storedGroup = storageGet(LS.grp, 'teacher');
+
+    let state = {
+      tab: VALID_TABS.indexOf(storedTab) >= 0 ? storedTab : 'practice',
+      group: VALID_GROUPS.indexOf(storedGroup) >= 0 ? storedGroup : 'teacher',
+      artId: storageGet(LS.art, 't1'),
+      drafts: readStoredObject(LS.drafts),
+      mastered: readStoredObject(LS.mastered),
+      audit: readStoredObject(LS.audit),
+      plan: readStoredObject(LS.plan),
+      paper: readStoredObject(LS.paper),
+      score: readStoredObject(LS.score),
+      grade: readStoredObject(LS.grade),
+      err: readStoredObject(LS.err),
+      days: readStoredObject(LS.days),
+      peekArmed: {},
+      vocabCat: 'Tất cả',
+      vocabMode: 'table',
+      unmasteredOnly: false,
+      fcIndex: 0,
+      scoreMode: 'direct',
+      clearArmed: false,
+      auditResetArmed: false
+    };
+
+    if (!PRACTICE_SETS.some(function (a) { return a.id === state.artId && a.group === state.group; })) {
+      const firstInGroup = PRACTICE_SETS.find(function (a) { return a.group === state.group; });
+      state.artId = firstInGroup ? firstInGroup.id : PRACTICE_SETS[0].id;
+    }
+
+    let timerSec = 5400, timerInt = null, clearArmTimeout = null, auditArmTimeout = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(function () { el.classList.add('hidden'); }, 2500);
+    }
+
+    function updateReadinessStrip() {
+      let teacherDrafted = 0;
+      PRACTICE_SETS.filter(function (a) { return a.group === 'teacher'; }).forEach(function (a) {
+        a.blocks.forEach(function (b) {
+          if (String(state.drafts[b.id] || '').trim().length > 0) teacherDrafted++;
+        });
+      });
+      const masteredCount = VOCAB_LIST.filter(function (v) { return !!state.mastered[v.id]; }).length;
+      let planDone = 0, planTotal = 0;
+      ACTION_PLAN.forEach(function (d) {
+        d.sessions.forEach(function (s) {
+          planTotal++;
+          if (state.plan[s.id]) planDone++;
+        });
+      });
+      document.getElementById('statDrafts').textContent = teacherDrafted + '/15';
+      document.getElementById('statVocab').textContent = masteredCount + '/' + VOCAB_LIST.length;
+      document.getElementById('statPlan').textContent = planDone + '/' + planTotal;
+      updateTodayBar();
+    }
+
+    /* =====================================================================
+       DARK MODE & TABS
+       ===================================================================== */
+    function initDark() {
+      const isDark = storageGet(LS.dark, 'false') === 'true';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('darkIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('darkLabel').textContent = isDark ? 'Sáng' : 'Tối';
+    }
+    function toggleDarkMode() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', isDark);
+      storageSet(LS.dark, String(isDark));
+      initDark();
+    }
+    function switchTab(name, skipScroll) {
+      if (VALID_TABS.indexOf(name) < 0) name = 'practice';
+      state.tab = name;
+      storageSet(LS.tab, name);
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      document.querySelectorAll('.top-tab-btn, .bottom-tab-btn').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.tab === name);
+      });
+      if (name === 'practice') document.querySelectorAll('#practiceBlocks textarea').forEach(autoGrow);
+      if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       TAB 1: PRACTICE, 90-MIN TIMER, LIVE PROGRESS, COPY & ERROR SCANNER v2
+       ===================================================================== */
+    function updateTimerUI() {
+      const m = Math.floor(timerSec / 60), s = timerSec % 60;
+      const disp = document.getElementById('timerDisplay');
+      disp.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      const elapsed = (5400 - timerSec) / 60;
+      disp.classList.toggle('urgent', elapsed >= 75);
+      const ph = document.getElementById('timerPhase');
+      if (elapsed < 8) { ph.textContent = '0–8p: Đọc & gạch S+V'; ph.className = 'badge badge-sky'; }
+      else if (elapsed < 15) { ph.textContent = '8–15p: Tra từ & Headline'; ph.className = 'badge badge-amber'; }
+      else if (elapsed < 75) { ph.textContent = '15–75p: Dịch thân bài'; ph.className = 'badge badge-teal'; }
+      else { ph.textContent = '75–90p: Rà 10 lỗi!'; ph.className = 'badge badge-rose'; }
+    }
+    let timerEnd = 0;
+    function saveTimer() { storageSet(LS.timer, JSON.stringify({ end: timerInt ? timerEnd : 0, left: timerSec })); }
+    function tickTimer() {
+      const before = timerSec;
+      timerSec = Math.max(0, Math.round((timerEnd - Date.now()) / 1000));
+      updateTimerUI();
+      if (before > 900 && timerSec <= 900 && timerSec > 0) showToast('⏰ Còn 15 phút cuối! Dừng viết mới và soát 10 lỗi ngay.');
+      if (timerSec <= 0) {
+        clearInterval(timerInt); timerInt = null; saveTimer();
+        document.getElementById('timerStartBtn').textContent = 'Bắt đầu';
+        showToast('⏰ Hết 90 phút! Hãy quét lỗi và đối chiếu đáp án.');
+      }
+    }
+    function runTimer() {
+      timerEnd = Date.now() + timerSec * 1000;
+      document.getElementById('timerStartBtn').textContent = 'Tạm dừng';
+      timerInt = setInterval(tickTimer, 500);
+      saveTimer();
+    }
+    function toggleTimer() {
+      if (timerInt) {
+        tickTimer(); clearInterval(timerInt); timerInt = null;
+        document.getElementById('timerStartBtn').textContent = 'Tiếp tục'; saveTimer();
+      } else {
+        if (timerSec <= 0) timerSec = 5400;
+        runTimer();
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerInt); timerInt = null; timerSec = 5400;
+      document.getElementById('timerStartBtn').textContent = 'Bắt đầu';
+      updateTimerUI(); saveTimer();
+    }
+    function restoreTimer() {
+      const t = readStoredObject(LS.timer);
+      if (t.end > Date.now()) { timerSec = Math.min(5400, Math.round((t.end - Date.now()) / 1000)); runTimer(); }
+      else if (t.end) { timerSec = 0; saveTimer(); showToast('⏰ Đồng hồ đã hết 90 phút khi bạn đóng trang.'); }
+      else if (!t.end && t.left > 0 && t.left < 5400) { timerSec = t.left; document.getElementById('timerStartBtn').textContent = 'Tiếp tục'; }
+      updateTimerUI();
+    }
+
+    function selectGroup(grp) {
+      if (VALID_GROUPS.indexOf(grp) < 0) grp = 'teacher';
+      state.group = grp;
+      storageSet(LS.grp, grp);
+      disarmClearBtn();
+      VALID_GROUPS.forEach(function (g) {
+        document.getElementById('grpBtn-' + g).classList.toggle('active', g === grp);
+      });
+      const items = PRACTICE_SETS.filter(function (a) { return a.group === grp; });
+      if (!items.some(function (a) { return a.id === state.artId; })) {
+        state.artId = items[0].id;
+        storageSet(LS.art, state.artId);
+      }
+      renderArticleStrip();
+      renderPracticeBlocks();
+      updatePracticeProgress();
+    }
+
+    function renderArticleStrip() {
+      const items = PRACTICE_SETS.filter(function (a) { return a.group === state.group; });
+      document.getElementById('articleSelectorStrip').innerHTML = items.map(function (a) {
+        return '<button class="pill ' + (a.id === state.artId ? 'active' : '') + '" onclick="selectArticle(\'' + a.id + '\')">' + escapeHtml(a.label) + '</button>';
+      }).join('');
+    }
+
+    function selectArticle(id) {
+      state.artId = id;
+      storageSet(LS.art, id);
+      disarmClearBtn();
+      renderArticleStrip();
+      renderPracticeBlocks();
+      updatePracticeProgress();
+    }
+
+    function countWords(str) {
+      const t = (str || '').trim();
+      return t ? t.split(/\s+/).length : 0;
+    }
+
+    function findBlockById(blockId) {
+      for (let i = 0; i < PRACTICE_SETS.length; i++) {
+        for (let j = 0; j < PRACTICE_SETS[i].blocks.length; j++) {
+          if (PRACTICE_SETS[i].blocks[j].id === blockId) return PRACTICE_SETS[i].blocks[j];
+        }
+      }
+      return null;
+    }
+
+    function updatePracticeProgress() {
+      let allTotal = 0, allStarted = 0, grpTotal = 0, grpStarted = 0;
+      PRACTICE_SETS.forEach(function (art) {
+        art.blocks.forEach(function (b) {
+          allTotal++;
+          const filled = String(state.drafts[b.id] || '').trim().length > 0;
+          if (filled) allStarted++;
+          if (art.group === state.group) {
+            grpTotal++;
+            if (filled) grpStarted++;
+          }
+        });
+      });
+      const pct = allTotal ? Math.round((allStarted / allTotal) * 100) : 0;
+      const names = { teacher: 'Đề cô gửi', hl: 'Headlines & Leads', units: '8 Unit' };
+      document.getElementById('practiceProgressText').textContent = allStarted + '/' + allTotal + ' phần đã bắt đầu (' + pct + '%)';
+      document.getElementById('practiceProgressGroup').textContent = 'Nhóm ' + (names[state.group] || 'hiện tại') + ': ' + grpStarted + '/' + grpTotal;
+      document.getElementById('practiceProgressBar').style.width = pct + '%';
+
+      const curArt = PRACTICE_SETS.find(function (a) { return a.id === state.artId; }) || PRACTICE_SETS[0];
+      const curFilled = curArt.blocks.filter(function (b) { return String(state.drafts[b.id] || '').trim().length > 0; }).length;
+      document.getElementById('artProgressBadge').textContent = 'Đã nháp: ' + curFilled + '/' + curArt.blocks.length;
+      updateReadinessStrip();
+    }
+
+    function renderPracticeBlocks() {
+      const art = PRACTICE_SETS.find(function (a) { return a.id === state.artId; }) || PRACTICE_SETS[0];
+      document.getElementById('artBadge').textContent = art.badge;
+      document.getElementById('artTitle').textContent = art.title;
+
+      document.getElementById('practiceBlocks').innerHTML = art.blocks.map(function (b) {
+        const saved = state.drafts[b.id] || '';
+        const wc = countWords(saved);
+        return (
+          '<div class="card" id="blk-' + b.id + '" style="scroll-margin-top:70px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">' +
+              '<div style="display:flex;align-items:center;gap:8px">' +
+                '<span class="badge ' + (b.isHl ? 'badge-amber' : 'badge-navy') + '">' + escapeHtml(b.label) + '</span>' +
+                '<span style="font-size:12px;font-weight:800;color:var(--teal)">' + escapeHtml(b.pts) + '</span>' +
+              '</div>' +
+              '<span id="wc-' + b.id + '" style="font-size:11.5px;color:var(--text-muted)">Nguồn: ' + countWords(b.vi) + ' từ VN • Dịch: ' + wc + ' từ EN' + (saved.trim() ? ' • Đã lưu ✓' : '') + '</span>' +
+            '</div>' +
+            '<div class="translate-grid">' +
+              '<div>' +
+                '<div class="source-box" style="white-space:pre-line">' + escapeHtml(b.vi) + '</div>' +
+                '<button class="btn btn-amber" style="margin-top:8px;padding:6px 12px;min-height:34px;font-size:12px" onclick="toggleId(\'hint-' + b.id + '\')">💡 Gợi ý Notes &amp; Bẫy</button>' +
+                '<div id="hint-' + b.id + '" class="hint-box hidden">' + escapeHtml(b.hints) + '</div>' +
+              '</div>' +
+              '<div>' +
+                '<textarea id="in-' + b.id + '" class="textarea-field" lang="en" spellcheck="false" autocorrect="off" autocapitalize="sentences" aria-label="Bản dịch ' + escapeHtml(b.label) + '" oninput="saveDraft(\'' + b.id + '\', this.value)" ' +
+                  'placeholder="' + (b.isHl ? 'Gõ Headline (bỏ a/an/the, bỏ to be/has/will, không chấm cuối)...' : 'Gõ bản dịch tiếng Anh tại đây (tự động lưu offline)...') + '">' +
+                  escapeHtml(saved) +
+                '</textarea>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">' +
+                  '<button class="btn btn-primary" style="flex:1;min-height:36px;font-size:12.5px" onclick="scanErrors(\'' + b.id + '\', ' + b.isHl + ')">🔍 Quét lỗi Error Bank v2</button>' +
+                  '<button class="btn btn-navy" style="flex:1;min-height:36px;font-size:12.5px" onclick="showModel(\'' + b.id + '\')">✨ Đáp án mẫu &amp; tự chấm</button>' +
+                '</div>' +
+                '<div id="scan-' + b.id + '" class="scan-box hidden"></div>' +
+                '<div id="mod-' + b.id + '" class="model-box hidden">' +
+                  '<div style="font-weight:800;color:var(--teal);margin-bottom:4px">✅ Bản dịch mẫu (tham khảo, có thể có cách dịch khác):</div>' +
+                  '<div style="white-space:pre-line;font-weight:500">' + escapeHtml(b.model) + '</div>' +
+                  '<div style="font-size:12px;color:var(--text-muted);margin-top:6px;font-style:italic">📌 ' + escapeHtml(b.note) + '</div>' +
+                  gradeRow(b.id) +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+      document.querySelectorAll('#practiceBlocks textarea').forEach(autoGrow);
+      showUndo();
+    }
+
+    function autoGrow(t) {
+      if (!t.offsetParent) return;
+      t.style.height = 'auto';
+      t.style.height = (t.scrollHeight + 4) + 'px';
+    }
+
+    let saveWarned = false;
+    function saveDraft(id, val) {
+      if (!saveWarned) state.drafts = Object.assign(state.drafts, readStoredObject(LS.drafts));
+      state.drafts[id] = val;
+      const ok = storageSet(LS.drafts, JSON.stringify(state.drafts));
+      autoGrow(document.getElementById('in-' + id));
+      markToday();
+      const b = findBlockById(id);
+      const srcWc = b ? countWords(b.vi) : 0;
+      const el = document.getElementById('wc-' + id);
+      if (el) el.textContent = 'Nguồn: ' + srcWc + ' từ VN • Dịch: ' + countWords(val) + ' từ EN' + (!ok ? ' • ⚠️ CHƯA LƯU ĐƯỢC' : (val.trim() ? ' • Đã lưu ✓' : ''));
+      if (!ok && !saveWarned) { saveWarned = true; showToast('⚠️ Trình duyệt đang chặn lưu! Hãy copy bài ra chỗ khác và mở file bằng Chrome/Safari thường.'); }
+      updatePracticeProgress();
+      scheduleRescan(id);
+    }
+
+    let rescanTimer = null;
+    function scheduleRescan(id) {
+      clearTimeout(rescanTimer);
+      rescanTimer = setTimeout(function () {
+        const box = document.getElementById('scan-' + id);
+        const b = findBlockById(id);
+        if (!box || !b || box.classList.contains('hidden')) return;
+        scanErrors(id, b.isHl, true);
+      }, 800);
+    }
+
+    function syncFromStorage() {
+      if (saveWarned) return;
+      ['drafts', 'mastered', 'grade', 'err', 'days', 'audit', 'plan', 'paper'].forEach(function (k) {
+        state[k] = readStoredObject(LS[k]);
+      });
+      document.querySelectorAll('#practiceBlocks textarea').forEach(function (t) {
+        const v = state.drafts[t.id.slice(3)] || '';
+        if (t !== document.activeElement && t.value !== v) { t.value = v; autoGrow(t); }
+      });
+      renderErrLog(); renderVocab(); renderPatternsAndAudit(); renderPlanAndPaper(); updatePracticeProgress(); showUndo();
+    }
+
+    function showUndo() {
+      const u = readStoredObject(LS.undo);
+      document.getElementById('undoClearBtn').classList.toggle('hidden', u.art !== state.artId);
+    }
+    function undoClear() {
+      const u = readStoredObject(LS.undo);
+      if (u.art !== state.artId) return;
+      Object.keys(u.drafts || {}).forEach(function (id) { if (!String(state.drafts[id] || '').trim()) state.drafts[id] = u.drafts[id]; });
+      Object.keys(u.grade || {}).forEach(function (id) { if (!state.grade[id]) state.grade[id] = u.grade[id]; });
+      storageSet(LS.drafts, JSON.stringify(state.drafts));
+      storageSet(LS.grade, JSON.stringify(state.grade));
+      storageSet(LS.undo, '{}');
+      renderPracticeBlocks(); updatePracticeProgress(); showUndo();
+      showToast('↩️ Đã khôi phục bản nháp.');
+    }
+
+    function disarmClearBtn() {
+      state.clearArmed = false;
+      clearTimeout(clearArmTimeout);
+      const btn = document.getElementById('clearArtBtn');
+      if (btn) {
+        btn.textContent = '🗑️ Xóa nháp bài này';
+        btn.className = 'btn btn-rose-soft';
+      }
+    }
+
+    function clearCurrentArticle() {
+      const btn = document.getElementById('clearArtBtn');
+      if (!state.clearArmed) {
+        state.clearArmed = true;
+        btn.textContent = '⚠️ Bấm lần nữa để xác nhận xóa!';
+        btn.className = 'btn btn-danger-confirm';
+        clearTimeout(clearArmTimeout);
+        clearArmTimeout = setTimeout(disarmClearBtn, 3500);
+        return;
+      }
+      const art = PRACTICE_SETS.find(function (a) { return a.id === state.artId; });
+      if (!art) return;
+      storageSet('ve3_v3_backup', JSON.stringify(state.drafts));
+      const undo = { art: art.id, drafts: {}, grade: {} };
+      art.blocks.forEach(function (b) {
+        if (String(state.drafts[b.id] || '').trim()) undo.drafts[b.id] = state.drafts[b.id];
+        if (state.grade[b.id]) undo.grade[b.id] = state.grade[b.id];
+      });
+      if (Object.keys(undo.drafts).length) storageSet(LS.undo, JSON.stringify(undo));
+      art.blocks.forEach(function (b) { delete state.drafts[b.id]; delete state.grade[b.id]; });
+      storageSet(LS.grade, JSON.stringify(state.grade));
+      storageSet(LS.drafts, JSON.stringify(state.drafts));
+      disarmClearBtn();
+      renderPracticeBlocks();
+      updatePracticeProgress();
+      showUndo();
+      showToast('🗑️ Đã xóa. Bấm “Khôi phục nháp” nếu lỡ tay.');
+    }
+
+    function copyCurrentArticle() {
+      const art = PRACTICE_SETS.find(function (a) { return a.id === state.artId; });
+      if (!art) return;
+      const parts = ['=== ' + art.title + ' ==='];
+      let hasText = false;
+      art.blocks.forEach(function (b) {
+        const d = (state.drafts[b.id] || '').trim();
+        if (d) hasText = true;
+        parts.push('\n[' + b.label + ' - ' + b.pts + ']\nGốc: ' + b.vi + '\nDịch: ' + (d || '(Chưa dịch)'));
+      });
+      if (!hasText) {
+        showToast('⚠️ Bạn chưa gõ bản dịch nào ở bài này để copy.');
+        return;
+      }
+      const payload = parts.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(function () {
+          showToast('📋 Đã copy trọn bài! Dán sang AI để chấm điểm ngay.');
+        }).catch(function () { fallbackCopyText(payload); });
+      } else {
+        fallbackCopyText(payload);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (!document.execCommand('copy')) throw new Error('copy');
+        showToast('📋 Đã copy trọn bài! Dán sang AI để chấm điểm ngay.');
+      } catch (e) {
+        showToast('⚠️ Trình duyệt chặn copy tự động, hãy bôi đen copy thủ công.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleId(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    /* =====================================================================
+       ERROR BANK SCANNER v3 (ZERO REGEX LOOKBEHIND)
+       ===================================================================== */
+    const ERR_NAMES = {
+      hlDot:'Dấu chấm cuối headline', hlArt:'Mạo từ trong headline', hlAux:'to be / have trong headline', hlWill:'"will" trong headline',
+      noDot:'Thiếu dấu chấm cuối đoạn', acc:'Ghép "According to" + said', dblV:'Hai động từ chính', splice:'Nối câu bằng dấu phẩy',
+      tense:'Sai thì với each year', decimal:'Dấu phẩy thập phân kiểu VN', thousand:'Dấu chấm hàng nghìn kiểu VN', plural:'Thừa -s sau million/billion',
+      intrans:'Nội động từ chia bị động', uncount:'Thêm -s vào danh từ không đếm được', prep:'Sai giới từ', hyphen:'Thừa -s trong tính từ ghép',
+      word:'Dùng sai từ / tên cơ quan', sva:'"The number of" + động từ số nhiều', the:'Thiếu "the"', typo:'Lỗi chính tả',
+      vnchar:'Còn dấu tiếng Việt', fact:'Sót số liệu / tên riêng'
+    };
+
+    function findIssues(text, isHl, block) {
+      const issues = [];
+      function add(code, msg) { issues.push({ code: code, msg: msg }); }
+      function uniq(a) { return escapeHtml(Array.from(new Set(a)).join(', ')); }
+      const sentences = text.replace(/([.!?]["']?)\s+/g, '$1\n').split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+      let m;
+
+      if (isHl) {
+        if (text.split(/\n+/).some(function (l) { return /\.\s*$/.test(l); })) add('hlDot', '❌ <strong>Dấu chấm cuối Headline:</strong> KHÔNG đặt dấu chấm (.) ở cuối tiêu đề.');
+        m = text.match(/\b(a|an|the)\b/gi);
+        if (m) add('hlArt', '⚠️ <strong>Mạo từ trong Headline:</strong> <code>' + uniq(m) + '</code> — nên bỏ a/an/the.');
+        m = text.match(/\b(is|are|was|were|has|have|had)\b/gi);
+        if (m) add('hlAux', '❌ <strong>Trợ động từ trong Headline:</strong> <code>' + uniq(m) + '</code> — bỏ to be / has / have.');
+        if (/\bwill\b/i.test(text)) add('hlWill', '❌ <strong>"will" trong Headline:</strong> đổi thành <code>to + V</code>.');
+      } else if (!/[.!?]["'”]?$/.test(text)) {
+        add('noDot', '❌ <strong>Thiếu dấu chấm cuối đoạn.</strong>');
+      }
+
+      let acc = false, dblV = false, splice = false, each = false;
+      sentences.forEach(function (s) {
+        if (/\baccording to\b/i.test(s) && (/\b(said|stated)\b/i.test(s) ||
+            /\b(reported|emphasized|affirmed|noted|announced|added)\b(\s+(on\s+)?\w+day)?\s*[.!?"']*$/i.test(s))) acc = true;
+        if (!/^(when|after|while|although|though|if|as|because|since|before)\b/i.test(s) &&
+            /\b(was|were|is|are)\s+(conducted|held|funded|built|organized|released|established)\b((?![,;:]|\b(and|but|or|where|when|who|which|that|while|because|after|before|as|if)\b).)*?\b(showed|emphasized|affirmed|stated|said|proved|revealed|expressed|agreed|began)\b/i.test(s) &&
+            !/\b(which|that|who)\s+(was|were|is|are)\s+(conducted|held|funded|built|organized|released|established)\b/i.test(s)) dblV = true;
+        const intro = /^(to|in|on|at|amid|according|otherwise|however|therefore|meanwhile|moreover|if|when|although|though|while|because|since|after|before|as|despite|following|speaking|for|under|with|by|during|alongside|besides|last|next|this|today|yesterday|nowadays|now|also|first|second|instead|indeed|still|once|unless|until|through|thanks|due|from|given|faced|noting|considering|having|being|based|compared|founded|located|\w+ly)\b/i.test(s);
+        const re = /,\s+(they|he|she|it|there|this|these|vietnam|the\s+government|most\s+victims)\s+(is|are|was|were|has|have|had|will|live|lives|suffer|suffers|can|must|should)\b/gi;
+        s.split(';').forEach(function (part) {
+          const clause = part.trim();
+          const lead = intro || /^(otherwise|however|therefore|meanwhile|moreover|furthermore|consequently|thus|also)\b/i.test(clause);
+          let h;
+          re.lastIndex = 0;
+          while ((h = re.exec(clause)) !== null) {
+            if (!(lead && h.index === clause.indexOf(','))) splice = true;
+          }
+        });
+        if (/\b(has|have)\s+((also|already|just)\s+)?([a-z]+ed|been|risen|fallen|taken|given|grown|become|spent|lost|caught|built|sent|brought)\b/i.test(s) && /\b(each year|every year|annually)\b/i.test(s)) each = true;
+      });
+      if (acc) add('acc', '❌ <strong>Ghép nguồn tin:</strong> một câu vừa <code>According to</code> vừa <code>said/reported</code>. Chỉ chọn 1.');
+      if (dblV) add('dblV', '❌ <strong>Hai động từ chính:</strong> rút gọn <code>was held / was conducted</code> thành <code>held / conducted</code>.');
+      if (splice) add('splice', '❌ <strong>Comma splice:</strong> tách bằng dấu chấm / chấm phẩy, hoặc thêm <code>, and / while</code>.');
+      if (each) add('tense', '❌ <strong>Sai thì với "each year / annually":</strong> dùng Hiện tại đơn.');
+
+      if (/\b\d+,\d{1,2}\s*%|\b\d{1,2},\d{1,2}\b/.test(text)) add('decimal', '❌ <strong>Thập phân kiểu VN:</strong> <code>6,6%</code> → <code>6.6%</code>.');
+      if (/\b\d{1,3}\.\d{3}(?:\.\d{3})*\b/.test(text)) add('thousand', '❌ <strong>Hàng nghìn kiểu VN:</strong> <code>7.700</code> → <code>7,700</code>.');
+      if (/\b\d[\d.,]*\s+(millions|billions|trillions)\b/i.test(text)) add('plural', '❌ <strong>Thừa -s:</strong> có số đứng trước thì viết <code>16 million</code>.');
+      if (/\b(was|were|is|are|been)\s+(collapsed|occurred|died|happened|taken place|risen|fallen|dropped)\b/i.test(text)) add('intrans', '❌ <strong>Bị động sai:</strong> <code>collapse, occur, die, happen, take place, rise, fall</code> chia chủ động.');
+      m = text.match(/\b(equipments|informations|progresses|researches|e-wastes|inflations|advices)\b/gi);
+      if (m) add('uncount', '❌ <strong>Danh từ không đếm được:</strong> <code>' + uniq(m) + '</code> — bỏ -s.');
+
+      [
+        [/\bintegrate[sd]?\s+with\b/i, '<code>integrate into</code>, không dùng <code>integrate with</code>.'],
+        [/\bimpacts?\s+to\b/i, '<code>impact on</code>.'],
+        [/\bobstacle\s+in\b/i, '<code>obstacle to</code>.'],
+                [/\bwith the cost of\b/i, '<code>at a cost of</code>.'],
+        [/\b(discuss(es|ed|ing)?|mention(s|ed|ing)?) about\b/i, '<code>discuss / mention</code> không đi với about.'],
+        [/\bemphasi[sz](e|es|ed|ing) on\b/i, '<code>emphasize</code> không đi với on.'],
+        [/\bdespite of\b/i, '<code>despite</code> hoặc <code>in spite of</code>.'],
+        [/\b([Ii]n|[Aa]t)\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(st|nd|rd|th)?\b(?![,.]\d)(?!\s*(million|billion|thousand|percent|%))/, 'ngày cụ thể dùng <code>on November 10</code>.']
+      ].forEach(function (r) { if (r[0].test(text)) add('prep', '❌ <strong>Sai giới từ:</strong> ' + r[1]); });
+
+      if (/\breplace[sd]?\b[^.]{1,35}\bby\b/i.test(text) && !/\b(is|are|was|were|be|been|being|get|got)\s+(\w+ly\s+)?replaced\b/i.test(text)) add('prep', '❌ <strong>Sai giới từ:</strong> <code>replace A with B</code>.');
+      if (/\b(\d+|two|three|four|five|six|seven|ten)-(days|years|months|weeks)\b/i.test(text)) add('hyphen', '❌ <strong>Tính từ ghép:</strong> viết <code>a three-day visit</code> (không -s).');
+      if (/\bthe number of\s+(?!who\b|that\b|which\b)[\w-]+(\s+(?!who\b|that\b|which\b)[\w-]+)?\s+(are|were|have)\b/i.test(text)) add('sva', '❌ <strong>"The number of N" là số ít:</strong> dùng <code>is / was / has</code>.');
+      [
+        [/\balmost the\b/i, 'viết <code>almost all the...</code> hoặc <code>most...</code>.'],
+        [/\bMinistry of Police\b/i, 'Bộ Công an là <code>Ministry of Public Security</code>.'],
+        [/\b(is|are|be) punished by death\b/i, 'dùng <code>is punishable by death</code>.'],
+        [/\b(was|were|is|are|be) lost\b/i, 'thua lỗ tài chính là <code>suffer losses</code> (bỏ qua nếu nói mất đồ vật).'],
+        
+        [/\bcampaign (a )?social movement\b/i, 'viết <code>launch a social movement</code>.'],
+        [/\brelated organs\b/i, 'viết <code>relevant authorities</code>.']
+      ].forEach(function (r) { if (r[0].test(text)) add('word', '⚠️ <strong>Dùng từ:</strong> ' + r[1]); });
+
+      if (/\beconomics\b/i.test(text) && !/\b(University|Faculty|School|Department|College|Institute) of [A-Za-z ]*Economics\b/i.test(text)) add('word', '⚠️ <strong>Dùng từ:</strong> nền kinh tế là <code>economy</code>.');
+      if (!isHl) {
+        const theRe = /\b(number of|rate of|prevention of|development of|total population|global supply chain)\b/gi;
+        while ((m = theRe.exec(text)) !== null) {
+          const prev = text.slice(0, m.index).split(/[.,;:(]/).pop().trim().split(/\s+/).slice(-6).join(' ');
+          if (!/(^|\s)(the|a|an|this|that|its|their|our|his|her)(\s|$)|['’]s(\s|$)/i.test(prev)) {
+            add('the', '⚠️ <strong>Thiếu mạo từ?</strong> Kiểm tra <code>' + escapeHtml(m[0]) + '</code> — thường cần <code>the</code> phía trước.');
+            break;
+          }
+        }
+      }
+
+      m = text.match(/\b(Dal Lak|Mistry|Speacially|depveloping|properous|tabacco|None of the less)\b/gi);
+      if (m) add('typo', '❌ <strong>Chính tả:</strong> <code>' + uniq(m) + '</code>.');
+      if (/[ăâđêôơưắằẳẵặấầẩẫậếềểễệốồổỗộớờởỡợứừửữựảạẻẽẹỉịỏọủụỷỹỵ]/i.test(text)) add('vnchar', '⚠️ <strong>Còn chữ có dấu tiếng Việt:</strong> tên riêng viết không dấu (Dak Lak, Hanoi).');
+
+      if (block && block.requiredTokens) {
+        const norm = text.replace(/\bper cent\b/gi, 'percent').replace(/(\d)(st|nd|rd|th)\b/gi, '$1').replace(/\bfourteen\b/gi, '14');
+        const missing = block.requiredTokens.filter(function (tok) {
+          return !tok.patterns.some(function (re) { return re.test(norm); });
+        }).map(function (t) { return t.label; });
+        if (missing.length) add('fact', '⚠️ <strong>Sót số liệu / thông tin gốc:</strong> chưa thấy <code>' + escapeHtml(missing.join(', ')) + '</code>.');
+      }
+      return issues;
+    }
+
+    function logErrors(id, issues) {
+      const e = state.err;
+      e.blocks = e.blocks || {}; e.hits = e.hits || {};
+      const codes = Array.from(new Set(issues.map(function (i) { return i.code; })));
+      const old = e.blocks[id] || [];
+      codes.forEach(function (c) { if (old.indexOf(c) < 0) e.hits[c] = (e.hits[c] || 0) + 1; });
+      e.blocks[id] = codes;
+      storageSet(LS.err, JSON.stringify(e));
+      renderErrLog();
+    }
+    function topErrors(n) {
+      const h = state.err.hits || {};
+      return Object.keys(h).filter(function (c) { return ERR_NAMES[c]; })
+        .sort(function (a, b) { return h[b] - h[a]; }).slice(0, n)
+        .map(function (c) { return { name: ERR_NAMES[c], n: h[c] }; });
+    }
+    function renderErrLog() {
+      const top = topErrors(8);
+      document.getElementById('errLogBox').innerHTML = top.length
+        ? '<ol style="margin:0;padding-left:20px;line-height:1.7">' + top.map(function (t) { return '<li><strong>' + escapeHtml(t.name) + '</strong> — ' + t.n + ' lần</li>'; }).join('') + '</ol>'
+        : '<span style="color:var(--text-muted)">Chưa có lỗi nào. Dịch rồi bấm “Quét lỗi” để app ghi lại điểm yếu.</span>';
+      const w = document.getElementById('watchBox');
+      const three = topErrors(3);
+      w.classList.toggle('hidden', !three.length);
+      w.innerHTML = '👀 <strong>Bạn hay mắc:</strong> ' + three.map(function (t) { return escapeHtml(t.name) + ' (' + t.n + ')'; }).join(' • ');
+    }
+
+    function scanErrors(id, isHl, live) {
+      const text = (document.getElementById('in-' + id).value || '').trim();
+      const box = document.getElementById('scan-' + id);
+      box.classList.remove('hidden');
+      if (!text) {
+        box.className = 'scan-box scan-err';
+        box.innerHTML = '⚠️ Bạn chưa nhập bản dịch nào để quét lỗi.';
+        return;
+      }
+      const issues = findIssues(text, isHl, findBlockById(id));
+      if (!live) logErrors(id, issues);
+      if (!issues.length) {
+        box.className = 'scan-box scan-ok';
+        box.innerHTML = '✅ <strong>Không thấy lỗi mẫu nào.</strong> Chưa kiểm được nghĩa: mở đáp án, đối chiếu từng ý rồi tự chấm.';
+      } else {
+        box.className = 'scan-box scan-err';
+        box.innerHTML = '<strong>🚨 ' + issues.length + ' điểm cần sửa:</strong><ul>' +
+          issues.map(function (i) { return '<li>' + i.msg + '</li>'; }).join('') + '</ul>';
+      }
+    }
+
+    /* ===== Translate first, then reveal + self-grade ===== */
+    function gradeRow(id) {
+      const g = state.grade[id];
+      function btn(v, cls, label) {
+        return '<button class="btn ' + cls + (g === v ? ' on' : '') + '" aria-pressed="' + (g === v) + '" onclick="setGrade(\'' + id + '\',\'' + v + '\')">' + label + '</button>';
+      }
+      return '<div class="grade-row" id="grade-' + id + '"><strong style="font-size:12px">Tự chấm:</strong>' +
+        btn('ok', 'btn-teal-soft', '✅ Đủ ý') + btn('mid', 'btn-amber', '🟡 Sai nhỏ') + btn('bad', 'btn-rose-soft', '❌ Dịch lại') + '</div>';
+    }
+    function setGrade(id, v) {
+      state.grade[id] = v;
+      storageSet(LS.grade, JSON.stringify(state.grade));
+      document.getElementById('grade-' + id).outerHTML = gradeRow(id);
+      markToday();
+      updateTodayBar();
+      showToast(v === 'bad' ? '❌ Đã ghi: nút “Làm tiếp” sẽ đưa bạn về đoạn này.' : '✅ Đã lưu tự chấm.');
+    }
+    function showModel(id) {
+      const box = document.getElementById('mod-' + id);
+      const empty = !document.getElementById('in-' + id).value.trim();
+      if (box.classList.contains('hidden') && empty && !state.peekArmed[id]) {
+        state.peekArmed[id] = true;
+        showToast('✍️ Dịch thử trước đã. Bấm lần nữa nếu vẫn muốn xem.');
+        return;
+      }
+      box.classList.toggle('hidden');
+    }
+
+    /* ===== Countdown, streak, next task ===== */
+    const EXAM_DAY = new Date(2026, 11, 18);
+    function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function markToday() {
+      const k = dayKey(new Date());
+      if (state.days[k]) return;
+      state.days[k] = true;
+      storageSet(LS.days, JSON.stringify(state.days));
+      updateTodayBar();
+    }
+    function nextBlock() {
+      let empty = null, mid = null;
+      for (let i = 0; i < PRACTICE_SETS.length; i++) {
+        const a = PRACTICE_SETS[i];
+        for (let j = 0; j < a.blocks.length; j++) {
+          const b = a.blocks[j];
+          if (state.grade[b.id] === 'bad') return { a: a, b: b, redo: true };
+          if (!empty && !String(state.drafts[b.id] || '').trim()) empty = { a: a, b: b };
+          if (!mid && state.grade[b.id] === 'mid') mid = { a: a, b: b, redo: true };
+        }
+      }
+      return empty || mid;
+    }
+    function updateTodayBar() {
+      const now = new Date();
+      const left = Math.round((EXAM_DAY - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+      document.getElementById('daysLeft').textContent = left > 0 ? '⏳ Còn ' + left + ' ngày' : (left === 0 ? '🎯 Thi hôm nay' : '✔ Đã qua ngày thi');
+      const d = new Date();
+      if (!state.days[dayKey(d)]) d.setDate(d.getDate() - 1);
+      let streak = 0;
+      while (state.days[dayKey(d)]) { streak++; d.setDate(d.getDate() - 1); }
+      document.getElementById('streakPill').textContent = '🔥 ' + streak + ' ngày';
+      const n = nextBlock();
+      document.getElementById('todayBtn').textContent = n
+        ? (n.redo ? '🔁 Ôn: ' : '▶ Tiếp: ') + (n.a.group === 'hl' ? 'Headlines' : n.a.label.split(':')[0]) + ' • ' + n.b.label
+        : '🎉 Đã xong 53 phần';
+    }
+    function goNext() {
+      const n = nextBlock();
+      if (!n) return;
+      switchTab('practice', true);
+      state.artId = n.a.id; storageSet(LS.art, n.a.id);
+      selectGroup(n.a.group);
+      document.getElementById('blk-' + n.b.id).scrollIntoView({ block: 'start' });
+    }
+
+    /* ===== Open-book print pack ===== */
+    const PRINT_COLORS = ['#dc2626', '#ca8a04', '#2563eb', '#16a34a', '#ea580c', '#7c3aed', '#6b7280', '#000000'];
+    function vocabTable(cat) {
+      return '<h3>' + escapeHtml(cat) + '</h3><table>' + VOCAB_LIST.filter(function (v) { return v.cat === cat; }).map(function (v) {
+        return '<tr><td style="width:30%">' + escapeHtml(v.vi) + '</td><td style="width:34%"><strong>' + escapeHtml(v.en) + '</strong></td><td>' + escapeHtml(v.note) + '</td></tr>';
+      }).join('') + '</table>';
+    }
+    function modelSheet(sets) {
+      return sets.map(function (a) {
+        return '<h3>' + escapeHtml(a.label) + '</h3>' + a.blocks.map(function (b) {
+          return '<div class="pair"><em>' + escapeHtml(b.vi) + '</em>\n<strong>' + escapeHtml(b.model) + '</strong></div>';
+        }).join('');
+      }).join('');
+    }
+    function buildSheet(i) {
+      const cat = function (n) { return VOCAB_CATEGORIES[n]; };
+      const inGroup = function (g) { return PRACTICE_SETS.filter(function (a) { return a.group === g; }); };
+      let title, body;
+      if (i === 0) {
+        const rules = document.querySelectorAll('#tab-formulas > .grid-2:first-child > .card');
+        const mine = topErrors(5);
+        title = PAPER_TABS[0].title;
+        body = rules[0].outerHTML + rules[1].outerHTML +
+          '<h3>18 mẫu câu</h3><table>' + PATTERNS_18.map(function (p) { return '<tr><td style="width:45%">' + escapeHtml(p.vi) + '</td><td><strong>' + escapeHtml(p.en) + '</strong></td></tr>'; }).join('') + '</table>' +
+          '<h3>Kịch bản 90 phút</h3><p>0–8p đọc, gạch S+V • 8–15p tra từ, dịch headline • 15–75p dịch thân bài • 75–90p soát 10 lỗi.</p>' +
+          '<h3>10 lỗi phải soát</h3><ul>' + AUDIT_ERRORS.map(function (e) { return '<li>☐ <strong>' + escapeHtml(e.title) + ':</strong> ' + escapeHtml(e.desc) + '</li>'; }).join('') + '</ul>' +
+          (mine.length ? '<h3>Lỗi CỦA TÔI hay mắc</h3><ul>' + mine.map(function (t) { return '<li><strong>' + escapeHtml(t.name) + '</strong></li>'; }).join('') + '</ul>' : '');
+      } else if (i === 7) {
+        title = '⚫ Phụ lục — Tra nhanh Việt → Anh (A–Z)';
+        body = '<table>' + VOCAB_LIST.slice().sort(function (a, b) { return a.vi.localeCompare(b.vi, 'vi'); }).map(function (v) {
+          return '<tr><td style="width:45%">' + escapeHtml(v.vi) + '</td><td><strong>' + escapeHtml(v.en) + '</strong></td></tr>';
+        }).join('') + '</table>';
+      } else {
+        title = PAPER_TABS[i].title;
+        body = i === 1 ? [2, 3, 4, 5, 9].map(function (n) { return vocabTable(cat(n)); }).join('')
+          : i === 2 ? vocabTable(cat(6)) + vocabTable(cat(10))
+          : i === 3 ? vocabTable(cat(7))
+          : i === 4 ? vocabTable(cat(8))
+          : i === 5 ? vocabTable(cat(1)) + modelSheet(inGroup('teacher'))
+          : modelSheet(inGroup('hl').concat(inGroup('units')));
+      }
+      return '<section class="sheet"><h2 style="border-color:' + PRINT_COLORS[i] + '">' + escapeHtml(title) + '</h2>' + body + '</section>';
+    }
+    function fillPrintArea() {
+      const v = document.getElementById('printSelect').value;
+      const ids = v === 'all' ? [0, 1, 2, 3, 4, 5, 6, 7] : [Number(v)];
+      document.getElementById('printArea').innerHTML = ids.map(buildSheet).join('');
+    }
+    function printPack() {
+      fillPrintArea();
+      if (typeof window.print !== 'function') { showToast('⚠️ Trình duyệt này không in được. Mở file bằng Chrome/Safari.'); return; }
+      window.print();
+    }
+    function initPrintSelect() {
+      document.getElementById('printSelect').innerHTML = '<option value="all">Tất cả: 7 thẻ + phụ lục A–Z</option>' +
+        PAPER_TABS.map(function (p, i) { return '<option value="' + i + '">' + escapeHtml(p.title) + '</option>'; }).join('') +
+        '<option value="7">⚫ Phụ lục tra nhanh A–Z</option>';
+      window.addEventListener('beforeprint', fillPrintArea);
+    }
+
+    /* =====================================================================
+       TAB 2: VOCABULARY & 3D FLASHCARDS (EMPTY STATE + KEYBOARD SHORTCUTS)
+       ===================================================================== */
+    function getFilteredVocab() {
+      const fold = function (t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); };
+      const q = fold((document.getElementById('vocabSearch').value || '').trim());
+      return VOCAB_LIST.filter(function (v) {
+        const okCat = state.vocabCat === 'Tất cả' || v.cat === state.vocabCat;
+        const okUnm = !state.unmasteredOnly || !state.mastered[v.id];
+        const okQ = !q || fold(v.vi).includes(q) || fold(v.en).includes(q) || fold(v.note).includes(q);
+        return okCat && okUnm && okQ;
+      });
+    }
+
+    function renderVocabCats() {
+      document.getElementById('vocabCatStrip').innerHTML = VOCAB_CATEGORIES.map(function (c) {
+        return '<button class="pill ' + (state.vocabCat === c ? 'active' : '') + '" onclick="setVocabCat(\'' + c + '\')">' + escapeHtml(c) + '</button>';
+      }).join('');
+    }
+    function setVocabCat(c) { state.vocabCat = c; state.fcIndex = 0; renderVocabCats(); renderVocab(); }
+    function toggleUnmasteredOnly() { state.unmasteredOnly = !state.unmasteredOnly; state.fcIndex = 0; renderVocab(); }
+    function resetVocabFilters() {
+      state.vocabCat = 'Tất cả';
+      state.unmasteredOnly = false;
+      state.fcIndex = 0;
+      document.getElementById('vocabSearch').value = '';
+      renderVocabCats();
+      renderVocab();
+    }
+    function setVocabMode(m) {
+      state.vocabMode = m;
+      const isT = m === 'table';
+      document.getElementById('vocabTableView').classList.toggle('hidden', !isT);
+      document.getElementById('vocabFlashcardView').classList.toggle('hidden', isT);
+      document.getElementById('modeTableBtn').className = isT ? 'btn btn-primary' : 'btn btn-ghost';
+      document.getElementById('modeFlashBtn').className = !isT ? 'btn btn-primary' : 'btn btn-ghost';
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const total = VOCAB_LIST.length;
+      const done = VOCAB_LIST.filter(function (v) { return !!state.mastered[v.id]; }).length;
+      const unmasteredCount = total - done;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('vocabProgressBar').style.width = pct + '%';
+      document.getElementById('vocabProgressText').textContent = done + '/' + total + ' đã thuộc (' + pct + '%)';
+
+      const unmBtn = document.getElementById('filterUnmasteredBtn');
+      unmBtn.textContent = '🎯 Chưa thuộc (' + unmasteredCount + ')';
+      unmBtn.className = state.unmasteredOnly ? 'btn btn-amber' : 'btn btn-ghost';
+      updateReadinessStrip();
+
+      const list = getFilteredVocab();
+      const tbl = document.getElementById('vocabTableView');
+      if (!list.length) {
+        tbl.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;padding:24px"><p style="color:var(--text-muted);margin:0 0 10px">Không tìm thấy từ vựng khớp bộ lọc hiện tại.</p><button class="btn btn-primary" onclick="resetVocabFilters()">Hiện toàn bộ ' + total + ' từ</button></div>';
+      } else {
+        tbl.innerHTML = list.map(function (v) {
+          const m = !!state.mastered[v.id];
+          return (
+            '<div class="card" style="margin-bottom:0;border-color:' + (m ? 'var(--teal)' : 'var(--border)') + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">' +
+                '<strong style="font-size:14.5px">' + escapeHtml(v.vi) + '</strong>' +
+                '<button class="badge ' + (m ? 'badge-teal' : '') + '" style="min-height:28px;border:1px solid var(--border);flex-shrink:0" onclick="toggleMastered(\'' + v.id + '\')">' + (m ? '✓ Thuộc' : 'Đánh dấu') + '</button>' +
+              '</div>' +
+              '<div style="font-size:15px;font-weight:800;color:var(--teal);margin:4px 0">' + escapeHtml(v.en) + ' <span style="font-size:11.5px;font-weight:500;color:var(--text-muted)">(' + escapeHtml(v.pos) + ')</span></div>' +
+              '<div style="font-size:12.5px;color:var(--text-muted)">' + escapeHtml(v.note) + '</div>' +
+              '<div style="margin-top:6px"><span class="badge badge-sky" style="font-size:10.5px">' + escapeHtml(v.cat) + '</span></div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      const emptyEl = document.getElementById('fcEmptyState');
+      const wrapEl = document.getElementById('fcCardWrap');
+      if (!list.length) {
+        emptyEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        wrapEl.classList.remove('hidden');
+        if (state.fcIndex >= list.length) state.fcIndex = 0;
+        if (state.fcIndex < 0) state.fcIndex = list.length - 1;
+        const c = list[state.fcIndex];
+        const isM = !!state.mastered[c.id];
+        const card = document.getElementById('fcCard');
+        card.classList.add('no-anim');
+        card.classList.remove('flipped');
+        void card.offsetWidth;
+        card.classList.remove('no-anim');
+        document.getElementById('fcCounter').textContent = 'Thẻ ' + (state.fcIndex + 1) + ' / ' + list.length;
+        document.getElementById('fcCatBadge').textContent = c.cat;
+        const mb = document.getElementById('fcMasterBadge');
+        mb.textContent = isM ? '✓ Đã thuộc' : 'Chưa thuộc';
+        mb.className = 'badge ' + (isM ? 'badge-emerald' : 'badge-amber');
+        document.getElementById('fcFront').textContent = c.vi;
+        document.getElementById('fcPos').textContent = c.pos;
+        document.getElementById('fcBackEn').textContent = c.en;
+        document.getElementById('fcNote').textContent = c.note;
+      }
+    }
+
+    function toggleMastered(id) {
+      state.mastered[id] = !state.mastered[id];
+      markToday();
+      storageSet(LS.mastered, JSON.stringify(state.mastered));
+      renderVocab();
+    }
+    function flipCard() {
+      if (!getFilteredVocab().length) return;
+      document.getElementById('fcCard').classList.toggle('flipped');
+    }
+    function nextCard() { const l = getFilteredVocab(); if (!l.length) return; state.fcIndex = (state.fcIndex + 1) % l.length; renderVocab(); }
+    function prevCard() { const l = getFilteredVocab(); if (!l.length) return; state.fcIndex = (state.fcIndex - 1 + l.length) % l.length; renderVocab(); }
+    function markCard(ok) {
+      const l = getFilteredVocab(); if (!l.length) return;
+      state.mastered[l[state.fcIndex].id] = ok;
+      markToday();
+      storageSet(LS.mastered, JSON.stringify(state.mastered));
+      showToast(ok ? '✅ Đã đánh dấu thuộc!' : '🔄 Giữ lại trong danh sách ôn.');
+      if (!(state.unmasteredOnly && ok)) {
+        state.fcIndex = (state.fcIndex + 1) % Math.max(1, getFilteredVocab().length);
+      }
+      renderVocab();
+    }
+
+    /* =====================================================================
+       TAB 3: 18 PATTERNS & 10-ERROR CHECKLIST (2-TAP SAFE RESET)
+       ===================================================================== */
+    function renderPatternsAndAudit() {
+      document.getElementById('patternsGrid').innerHTML = PATTERNS_18.map(function (p, idx) {
+        return (
+          '<div class="source-box" style="padding:10px 12px">' +
+            '<div style="margin-bottom:4px"><span class="badge ' + p.cls + '">' + (idx + 1) + '. ' + escapeHtml(p.tag) + '</span></div>' +
+            '<div style="font-size:13px;font-weight:700">' + escapeHtml(p.vi) + '</div>' +
+            '<div style="font-size:13.5px;font-weight:800;color:var(--teal);margin-top:2px">→ ' + escapeHtml(p.en) + '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      const done = AUDIT_ERRORS.filter(function (e) { return !!state.audit[e.id]; }).length;
+      document.getElementById('auditCount').textContent = done + '/10 đã soát';
+      document.getElementById('auditGrid').innerHTML = AUDIT_ERRORS.map(function (e) {
+        const c = !!state.audit[e.id];
+        return (
+          '<label class="check-item ' + (c ? 'checked' : '') + '">' +
+            '<input type="checkbox" ' + (c ? 'checked' : '') + ' onchange="toggleAudit(\'' + e.id + '\')" />' +
+            '<div style="font-size:13px">' +
+              '<div style="font-weight:700;' + (c ? 'text-decoration:line-through;color:var(--teal)' : '') + '">' + escapeHtml(e.title) + '</div>' +
+              '<div style="color:var(--text-muted);font-size:12px;margin-top:2px">' + escapeHtml(e.desc) + '</div>' +
+            '</div>' +
+          '</label>'
+        );
+      }).join('');
+    }
+    function toggleAudit(id) {
+      state.audit[id] = !state.audit[id];
+      storageSet(LS.audit, JSON.stringify(state.audit));
+      renderPatternsAndAudit();
+    }
+    function disarmAuditReset() {
+      state.auditResetArmed = false;
+      clearTimeout(auditArmTimeout);
+      const btn = document.getElementById('resetAuditBtn');
+      if (btn) { btn.textContent = 'Reset'; btn.className = 'btn btn-ghost'; }
+    }
+    function resetAudit() {
+      const btn = document.getElementById('resetAuditBtn');
+      if (!state.auditResetArmed) {
+        state.auditResetArmed = true;
+        btn.textContent = 'Bấm lại để Reset';
+        btn.className = 'btn btn-danger-confirm';
+        clearTimeout(auditArmTimeout);
+        auditArmTimeout = setTimeout(disarmAuditReset, 3500);
+        return;
+      }
+      state.audit = {};
+      storageSet(LS.audit, '{}');
+      disarmAuditReset();
+      renderPatternsAndAudit();
+      showToast('Đã reset bảng kiểm 10 lỗi.');
+    }
+
+    /* =====================================================================
+       TAB 4: 4-DAY PLAN, 7-TAB OPEN-BOOK & PORTABLE JSON BACKUP
+       ===================================================================== */
+    function renderPlanAndPaper() {
+      let total = 0, done = 0;
+      document.getElementById('planDaysGrid').innerHTML = ACTION_PLAN.map(function (d) {
+        const rows = d.sessions.map(function (s) {
+          total++;
+          const c = !!state.plan[s.id];
+          if (c) done++;
+          return (
+            '<label class="check-item ' + (c ? 'checked' : '') + '" style="margin-bottom:8px">' +
+              '<input type="checkbox" ' + (c ? 'checked' : '') + ' onchange="togglePlan(\'' + s.id + '\')" />' +
+              '<div style="font-size:13px;flex:1">' +
+                '<span class="badge badge-sky" style="margin-bottom:4px">' + escapeHtml(s.time) + '</span>' +
+                '<div style="' + (c ? 'text-decoration:line-through;color:var(--text-muted)' : '') + '"><strong>Làm gì:</strong> ' + escapeHtml(s.do) + '</div>' +
+                '<div style="color:var(--teal);font-size:12px;margin-top:2px"><strong>Output:</strong> ' + escapeHtml(s.out) + '</div>' +
+              '</div>' +
+            '</label>'
+          );
+        }).join('');
+        const t = new Date();
+        const isToday = d.day.indexOf(' ' + t.getDate() + '/' + (t.getMonth() + 1) + ' ') >= 0;
+        return '<div class="card" style="margin-bottom:0' + (isToday ? ';border:2px solid var(--teal)' : '') + '"><h3 class="card-title" style="font-size:14.5px">' + (isToday ? '<span class="badge badge-emerald">HÔM NAY</span> ' : '') + escapeHtml(d.day) + '</h3>' + rows + '</div>';
+      }).join('');
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('planProgressBar').style.width = pct + '%';
+      document.getElementById('planProgressText').textContent = pct + '% (' + done + '/' + total + ' buổi)';
+
+      const pDone = PAPER_TABS.filter(function (p) { return !!state.paper[p.id]; }).length;
+      document.getElementById('paperCount').textContent = pDone + '/7 sẵn sàng';
+      document.getElementById('paperChecklistGrid').innerHTML = PAPER_TABS.map(function (p) {
+        const c = !!state.paper[p.id];
+        return (
+          '<label class="check-item ' + (c ? 'checked' : '') + '">' +
+            '<input type="checkbox" ' + (c ? 'checked' : '') + ' onchange="togglePaper(\'' + p.id + '\')" />' +
+            '<div style="font-size:13px">' +
+              '<div style="font-weight:700">' + escapeHtml(p.title) + '</div>' +
+              '<div style="font-size:12px;color:var(--text-muted);margin-top:2px">' + escapeHtml(p.desc) + '</div>' +
+            '</div>' +
+          '</label>'
+        );
+      }).join('');
+      updateReadinessStrip();
+    }
+    function togglePlan(id) { state.plan[id] = !state.plan[id]; storageSet(LS.plan, JSON.stringify(state.plan)); renderPlanAndPaper(); }
+    function togglePaper(id) { state.paper[id] = !state.paper[id]; storageSet(LS.paper, JSON.stringify(state.paper)); renderPlanAndPaper(); }
+
+    function exportProgress() {
+      const data = {};
+      Object.keys(LS).forEach(function (k) {
+        const lsKey = LS[k];
+        const value = storageGet(lsKey, null);
+        if (value !== null) data[lsKey] = value;
+      });
+      const backup = {
+        app: 'VE3_EXAM_PREP_APP',
+        formatVersion: 1,
+        exportedAt: new Date().toISOString(),
+        data: data
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'VE3_progress_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      showToast('💾 Đã tải file sao lưu tiến độ JSON.');
+    }
+
+    async function importProgressFile(file) {
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const backup = JSON.parse(text);
+        if (!backup || backup.app !== 'VE3_EXAM_PREP_APP' || !backup.data || typeof backup.data !== 'object') {
+          throw new Error('Định dạng file sao lưu không hợp lệ.');
+        }
+        const objectKeys = [LS.drafts, LS.mastered, LS.audit, LS.plan, LS.paper, LS.score, LS.grade, LS.err, LS.days, LS.timer];
+        const mine = readStoredObject(LS.drafts);
+        let theirs = {};
+        try { theirs = JSON.parse(backup.data[LS.drafts] || '{}') || {}; } catch (e) {}
+        const clash = Object.keys(theirs).filter(function (k) {
+          return String(mine[k] || '').trim() && String(mine[k]).trim() !== String(theirs[k] || '').trim();
+        });
+        const keepMine = clash.length > 0 && !window.confirm(clash.length + ' đoạn trên máy này khác bản sao lưu.\n\nOK = lấy bản trong file sao lưu\nHủy = giữ bản đang có trên máy');
+        storageSet('ve3_v3_backup', JSON.stringify(mine));
+        Object.keys(LS).forEach(function (k) {
+          const lsKey = LS[k];
+          if (!Object.prototype.hasOwnProperty.call(backup.data, lsKey)) return;
+          const incomingRaw = backup.data[lsKey];
+          if (typeof incomingRaw !== 'string') return;
+          if (objectKeys.indexOf(lsKey) >= 0) {
+            try {
+              const parsed = JSON.parse(incomingRaw);
+              if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                const merged = Object.assign({}, readStoredObject(lsKey), parsed);
+                if (lsKey === LS.drafts) {
+                  Object.keys(mine).forEach(function (id) {
+                    if (String(mine[id]).trim() && (keepMine || !String(parsed[id] || '').trim())) merged[id] = mine[id];
+                  });
+                }
+                storageSet(lsKey, JSON.stringify(merged));
+              }
+            } catch (e) {}
+          } else {
+            storageSet(lsKey, incomingRaw);
+          }
+        });
+        showToast('✅ Đã nhập dữ liệu! Đang tải lại giao diện...');
+        setTimeout(function () { window.location.reload(); }, 400);
+      } catch (err) {
+        showToast('⚠️ Không thể nhập bản sao: ' + (err.message || 'File lỗi.'));
+      } finally {
+        const picker = document.getElementById('backupImportInput');
+        if (picker) picker.value = '';
+      }
+    }
+
+    /* =====================================================================
+       TAB 5: SCORE CALCULATOR (OFFICIAL DLU 5-TIER + ROUNDING + PERSISTENCE)
+       ===================================================================== */
+    function restoreScoreInputs() {
+      const saved = state.score || {};
+      const map = [
+        ['procDirectInput', 'proc'],
+        ['colClass', 'classScore'],
+        ['colTest1', 'test1'],
+        ['colTest2', 'test2'],
+        ['finalSlider', 'final']
+      ];
+      map.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        const val = Number(saved[pair[1]]);
+        if (el && saved[pair[1]] !== undefined && saved[pair[1]] !== '' && isFinite(val) && val >= 0 && val <= 10) {
+          el.value = String(val);
+        }
+      });
+      if (typeof saved.useRound === 'boolean') {
+        document.getElementById('roundingToggle').checked = saved.useRound;
+      }
+      state.scoreMode = saved.mode === 'detail' ? 'detail' : 'direct';
+      setScoreMode(state.scoreMode);
+    }
+
+    function setScoreMode(mode) {
+      state.scoreMode = mode === 'detail' ? 'detail' : 'direct';
+      const isD = state.scoreMode === 'direct';
+      document.getElementById('scoreDirectBox').classList.toggle('hidden', !isD);
+      document.getElementById('scoreDetailBox').classList.toggle('hidden', isD);
+      document.getElementById('scoreModeDirectBtn').className = isD ? 'btn btn-primary' : 'btn btn-ghost';
+      document.getElementById('scoreModeDetailBtn').className = !isD ? 'btn btn-primary' : 'btn btn-ghost';
+      calcScore();
+    }
+
+    function getDluGrade(s) {
+      if (s >= 8.5) return { g: 'A', bg: '#059669' };
+      if (s >= 7.0) return { g: 'B', bg: '#0d9488' };
+      if (s >= 5.5) return { g: 'C', bg: '#d97706' };
+      if (s >= 4.0) return { g: 'D', bg: '#ea580c' };
+      return { g: 'F', bg: '#e11d48' };
+    }
+
+    function readScore(id) {
+      const raw = document.getElementById(id).value.trim().replace(',', '.');
+      const n = Number(raw);
+      return raw !== '' && isFinite(n) && n >= 0 && n <= 10 ? n : NaN;
+    }
+    function ceil1(x) { return Math.ceil(x * 10 - 1e-6) / 10; }
+
+    function calcScore() {
+      let proc;
+      if (state.scoreMode === 'direct') {
+        proc = readScore('procDirectInput');
+      } else {
+        proc = (readScore('colClass') * 0.2 + readScore('colTest1') * 0.15 + readScore('colTest2') * 0.15) / 0.5;
+        document.getElementById('procComputedText').textContent = isNaN(proc) ? '—' : proc.toFixed(2);
+      }
+      if (isNaN(proc)) {
+        document.getElementById('totalScoreText').textContent = '—';
+        document.getElementById('gradeLetterBadge').textContent = '—';
+        document.getElementById('roundedScoreNote').textContent = '';
+        document.getElementById('examTargetRule').textContent = '—';
+        document.getElementById('examTargetStatus').textContent = 'Nhập điểm từ 0 đến 10 (dùng dấu chấm hoặc phẩy đều được).';
+        document.getElementById('milestoneTbody').innerHTML = '';
+        return;
+      }
+
+      const fin = parseFloat(document.getElementById('finalSlider').value);
+      document.getElementById('finalSliderVal').textContent = fin.toFixed(1);
+
+      const useRound = document.getElementById('roundingToggle').checked;
+      const rawTotal = proc * 0.5 + fin * 0.5;
+      const roundedTotal = Math.round(rawTotal * 10 + 1e-9) / 10;
+      const evalScore = useRound ? roundedTotal : rawTotal;
+
+      document.getElementById('totalScoreText').textContent = useRound ? roundedTotal.toFixed(1) : rawTotal.toFixed(2);
+      document.getElementById('roundedScoreNote').textContent = useRound
+        ? ('Điểm gốc chưa làm tròn: ' + rawTotal.toFixed(2))
+        : ('Nếu làm tròn 1 chữ số DLU: ' + roundedTotal.toFixed(1));
+
+      const gr = getDluGrade(evalScore);
+      const badge = document.getElementById('gradeLetterBadge');
+      badge.textContent = gr.g;
+      badge.style.background = gr.bg;
+
+      // Dynamic Exam Target Status based on current process score
+      const cNeed = ceil1(Math.max(0, ((useRound ? 5.45 : 5.5) - proc * 0.5) / 0.5));
+      const bNeed = ceil1(Math.max(0, ((useRound ? 6.95 : 7.0) - proc * 0.5) / 0.5));
+      document.getElementById('examTargetRule').textContent =
+        'C ≥ ' + cNeed.toFixed(1) + '/10 • B ≥ ' + (bNeed <= 10 ? bNeed.toFixed(1) + '/10' : '>10');
+      const statusEl = document.getElementById('examTargetStatus');
+      if (fin + 1e-9 >= bNeed && bNeed <= 10) {
+        statusEl.textContent = '✅ Đã chạm mốc B mục tiêu! (Tổng kết ' + evalScore.toFixed(useRound ? 1 : 2) + ')';
+      } else if (fin + 1e-9 >= cNeed) {
+        statusEl.textContent = '✅ Đã chắc chắn mốc C; cần thêm ' + Math.max(0, bNeed - fin).toFixed(1) + ' điểm cuối kỳ để lên B.';
+      } else {
+        statusEl.textContent = '⚠️ Chưa chạm mốc C; cần thêm ' + Math.max(0, cNeed - fin).toFixed(1) + ' điểm cuối kỳ.';
+      }
+
+      // Persist score inputs
+      state.score = {
+        mode: state.scoreMode,
+        proc: document.getElementById('procDirectInput').value.trim().replace(',', '.'),
+        classScore: document.getElementById('colClass').value.trim().replace(',', '.'),
+        test1: document.getElementById('colTest1').value.trim().replace(',', '.'),
+        test2: document.getElementById('colTest2').value.trim().replace(',', '.'),
+        final: document.getElementById('finalSlider').value,
+        useRound: useRound
+      };
+      storageSet(LS.score, JSON.stringify(state.score));
+
+      const ms = [
+        { name: 'Đạt C (Chắc chắn)', target: 5.5, note: 'Đủ 5 phần, không bỏ trống' },
+        { name: 'Mốc đệm C cao', target: 6.5, note: 'Đệm phòng khi bị trừ nặng' },
+        { name: 'Đạt B (Mục tiêu)', target: 7.0, note: 'Phòng thủ sạch 10 lỗi!' },
+        { name: 'Đạt A (Giỏi)', target: 8.5, note: 'Xem cột điểm cần thi' }
+      ];
+      document.getElementById('milestoneTbody').innerHTML = ms.map(function (m) {
+        const effTarget = useRound ? (m.target - 0.05) : m.target;
+        const needed = ceil1(Math.max(0, (effTarget - proc * 0.5) / 0.5));
+        const exactNeeded = ceil1(Math.max(0, (m.target - proc * 0.5) / 0.5));
+        const possible = needed <= 10.0001;
+        const displayVal = possible
+          ? (useRound && exactNeeded <= 10
+              ? exactNeeded.toFixed(1) + ' (tròn: ' + needed.toFixed(1) + ')'
+              : needed.toFixed(1) + ' / 10')
+          : 'Không thể (>10)';
+        return (
+          '<tr>' +
+            '<td><strong>' + escapeHtml(m.name) + '</strong></td>' +
+            '<td>≥ ' + m.target.toFixed(1) + '</td>' +
+            '<td style="font-weight:800;color:' + (possible ? 'var(--teal)' : 'var(--rose)') + '">' + displayVal + '</td>' +
+            '<td style="color:var(--text-muted);font-size:12px">' + escapeHtml(m.note) + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    /* =====================================================================
+       KEYBOARD SHORTCUTS (FLASHCARD) & INIT
+       ===================================================================== */
+    document.addEventListener('keydown', function (e) {
+      if (state.tab !== 'vocab' || state.vocabMode !== 'flashcard') return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+      else if (e.code === 'ArrowRight') { nextCard(); }
+      else if (e.code === 'ArrowLeft') { prevCard(); }
+    });
+
+    window.onload = function () {
+      initDark();
+      restoreTimer();
+      initPrintSelect();
+      renderErrLog();
+      selectGroup(state.group);
+      renderVocabCats();
+      setVocabMode('table');
+      renderPatternsAndAudit();
+      renderPlanAndPaper();
+      restoreScoreInputs();
+      updatePracticeProgress();
+      switchTab(state.tab, true);
+      updateTodayBar();
+    };
+    window.addEventListener('resize', function () { document.querySelectorAll('#practiceBlocks textarea').forEach(autoGrow); });
+    document.addEventListener('focusin', function (e) {
+      if (e.target.tagName === 'TEXTAREA') document.body.classList.add('typing');
+    });
+    document.addEventListener('focusout', function () {
+      setTimeout(function () {
+        const a = document.activeElement;
+        if (!a || a.tagName !== 'TEXTAREA') document.body.classList.remove('typing');
+      }, 150);
+    });
+    window.addEventListener('storage', syncFromStorage);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      syncFromStorage();
+      if (timerInt) tickTimer();
+      updateTodayBar();
+    });
+  </script>
+</body>
+</html>
